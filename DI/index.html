@@ -270,9 +270,20 @@
       font-size: 0.94rem;
       color: #1e293b;
     }
-    .en-list li { margin-bottom: 0.42rem; }
+    .en-list li { margin-bottom: 0.65rem; }
     .en-list li:last-child { margin-bottom: 0; }
     .en-list b { color: #0f172a; }
+    .item-ru {
+      margin-top: 0.3rem;
+      padding: 0.42rem 0.68rem;
+      background: var(--ru-bg);
+      border-left: 3px solid var(--ru-border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+    body.hide-ru .item-ru { display: none !important; }
 
     /* Clear Russian block directly below English */
     .ru-block {
@@ -752,8 +763,9 @@
   <section id="panel-theory" class="panel active">
     <div class="exam-banner">
       <div>
-        <h2>Only What Appears on the Exam — Simple English + Clear Russian Below</h2>
-        <p>Every concept verified against the real 25 PDFs (including professors Bolici &amp; Varone's papers). Yellow boxes = traps that cut scores!</p>
+        <h2>Only What Appears on the Exam — Simple English + Full Russian Below Every Point</h2>
+        <p>Every concept verified against all 25 PDFs (including professors Bolici &amp; Varone's papers). Yellow boxes = exam traps!</p>
+        <p class="ru-inline" style="margin-top:0.25rem;opacity:0.88;">Только то, что спрашивают на экзамене — простой английский + полный перевод на русском под каждым пунктом. Жёлтые блоки = экзаменационные ловушки!</p>
       </div>
       <div class="pill-row">
         <span class="stat-pill">15 MCQ (A–E)</span>
@@ -835,7 +847,8 @@
     <div class="exam-banner">
       <div>
         <h2>EPC Diagram Survival Guide — Score 100% on Paper</h2>
-        <p>Official Unicas syntax (BPM_EPC_Handout + E0–E6 + Car Rental). Memorize the 5 rules, 4 deadly mistakes, and 4 reusable patterns!</p>
+        <p>Official Unicas syntax (BPM_EPC_Handout + E0–E6 + Car Rental). Memorize the 5 rules, 4 deadly mistakes, and practice 4 new examples!</p>
+        <p class="ru-inline" style="margin-top:0.25rem;opacity:0.88;">Полный гид по задачам EPC — официальный синтаксис Unicas, 5 железных правил, 4 смертельные ошибки, 4 новых примера с SVG-схемами и все 8 официальных решений.</p>
       </div>
       <div class="pill-row">
         <span class="stat-pill">Hexagon = Event</span>
@@ -1154,7 +1167,8 @@
       if (activeWeek !== "all" && w.id !== activeWeek) return;
       const cards = w.cards.filter(c => {
         if (!q) return true;
-        const blob = [w.week, w.title_en, w.title_ru, c.title_en, c.title_ru, c.en.join(" "), c.ru, c.trap_en || "", c.trap_ru || ""].join(" ").toLowerCase();
+        const itemText = c.items.map(it => it.en + " " + it.ru).join(" ");
+        const blob = [w.week, w.title_en, w.title_ru, c.title_en, c.title_ru, itemText, c.trap_en || "", c.trap_ru || ""].join(" ").toLowerCase();
         return blob.includes(q);
       });
       if (!cards.length) return;
@@ -1172,8 +1186,14 @@
           <article class="card">
             <h3>${c.title_en}</h3>
             <div class="card-sub-ru ru-inline">${c.title_ru}</div>
-            <ul class="en-list">${c.en.map(item => `<li>${item}</li>`).join("")}</ul>
-            <div class="ru-block"><span class="ru-label">RU</span>${c.ru}</div>
+            <ul class="en-list">
+              ${c.items.map(it => `
+                <li>
+                  <div>${it.en}</div>
+                  <div class="item-ru"><span class="ru-label">RU</span>${it.ru}</div>
+                </li>
+              `).join("")}
+            </ul>
             ${c.trap_en ? `
               <div class="trap-box">
                 <div><b>⚠️ Exam Trap:</b> ${c.trap_en}</div>
@@ -1218,7 +1238,7 @@
     const q = authorSearchEl.value.trim().toLowerCase();
     const list = window.DI_AUTHORS.filter(a => {
       if (!q) return true;
-      return [a.author, a.title, a.week, a.idea_en, a.idea_ru, a.terms.join(" "), a.trap_ru].join(" ").toLowerCase().includes(q);
+      return [a.author, a.title, a.week, a.idea_en, a.idea_ru, a.terms.join(" "), a.trap_en || "", a.trap_ru].join(" ").toLowerCase().includes(q);
     });
     authorsGridEl.innerHTML = list.map(a => `
       <div class="author-card">
@@ -1232,7 +1252,10 @@
           <div class="term-tags">${a.terms.map(t => `<span class="term-tag">${t}</span>`).join("")}</div>
           <div class="ru-block" style="margin-top:0.5rem;font-size:0.83rem;"><span class="ru-label">RU</span>${a.idea_ru}</div>
         </div>
-        <div class="trap-box" style="margin-top:0.55rem;font-size:0.81rem;"><b>⚠️ Trap:</b> ${a.trap_ru}</div>
+        <div class="trap-box" style="margin-top:0.55rem;font-size:0.81rem;">
+          <div><b>⚠️ Exam Trap:</b> ${a.trap_en}</div>
+          <div class="trap-ru ru-inline"><b>Ловушка:</b> ${a.trap_ru}</div>
+        </div>
       </div>
     `).join("") || `<div class="card">No matching author.</div>`;
   }
@@ -1251,7 +1274,10 @@
           <div style="font-size:0.98rem;font-weight:600;margin-bottom:0.5rem;">${a.idea_en}</div>
           <div class="term-tags">${a.terms.map(t => `<span class="term-tag">${t}</span>`).join("")}</div>
           <div class="ru-block" style="font-size:0.86rem;"><span class="ru-label">RU</span>${a.idea_ru}</div>
-          <div class="trap-box" style="font-size:0.83rem;"><b>⚠️ Trap:</b> ${a.trap_ru}</div>
+          <div class="trap-box" style="font-size:0.83rem;">
+            <div><b>⚠️ Exam Trap:</b> ${a.trap_en}</div>
+            <div class="trap-ru ru-inline"><b>Ловушка:</b> ${a.trap_ru}</div>
+          </div>
         `}
       </div>
       <div class="flash-nav">
@@ -1617,12 +1643,17 @@
 
         <div style="font-size:0.86rem;font-weight:700;color:var(--primary-dark);margin-bottom:0.35rem;">Step-by-Step Paper Blueprint:</div>
         <ul class="en-list" style="font-size:0.86rem;">
-          ${ex.steps_en.map(s => `<li>${s}</li>`).join("")}
+          ${ex.steps.map(s => `
+            <li>
+              <div>${s.en}</div>
+              <div class="item-ru"><span class="ru-label">RU</span>${s.ru}</div>
+            </li>
+          `).join("")}
         </ul>
-        <div class="ru-block" style="font-size:0.83rem;margin-top:0.55rem;">
-          <span class="ru-label">RU Шаги</span>${ex.steps_ru}
+        <div class="epc-check-pill">
+          <div>${ex.checklist_en}</div>
+          <div class="ru-inline" style="margin-top:0.28rem;font-weight:500;">${ex.checklist_ru}</div>
         </div>
-        <div class="epc-check-pill">${ex.checklist_en}</div>
       </div>
 
       <div>
@@ -1661,14 +1692,17 @@
     document.getElementById("epc-ex-content").innerHTML = `
       <div>
         <h4 style="margin:0 0 0.45rem;color:var(--primary-dark);">${ex.label}</h4>
-        <div style="font-size:0.9rem;background:#f8fafc;border:1px solid var(--border);padding:0.75rem;border-radius:8px;margin-bottom:0.7rem;">
-          <b>Exercise Text:</b><br>${ex.text_en}
+        <div style="font-size:0.9rem;background:#f8fafc;border:1px solid var(--border);padding:0.75rem;border-radius:8px;margin-bottom:0.55rem;">
+          <b>Exercise Text (EN):</b><br>${ex.text_en}
+        </div>
+        <div class="ru-block" style="font-size:0.85rem;margin-top:0;margin-bottom:0.7rem;">
+          <span class="ru-label">RU Условие</span>${ex.text_ru}
         </div>
         <div style="font-size:0.88rem;margin-bottom:0.55rem;">
           <b>How to Model It (EN):</b><br>${ex.breakdown_en}
         </div>
         <div class="ru-block" style="font-size:0.85rem;">
-          <span class="ru-label">RU Разбор схемы</span> ${ex.breakdown_ru}
+          <span class="ru-label">RU Разбор схемы</span><br>${ex.breakdown_ru}
         </div>
       </div>
       <div class="epc-img-box" onclick="openLightbox('${encodedImg}')">

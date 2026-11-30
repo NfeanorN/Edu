@@ -10,16 +10,31 @@ window.DI_EPC_PRACTICE = [
     title_ru: "Пример 1: Проверка заявки на стипендию (Цикл XOR + Параллельный AND)",
     prompt_raw_en: "A student wants to apply for a university scholarship. The student uploads the application form. The scholarship office checks whether all required documents are attached. If any document is missing, the student must upload the missing files and the office checks the application again. Once all documents are complete, the office approves eligibility. After eligibility is approved, the finance office prepares the payment transfer and the student office issues the official scholarship certificate. When both are ready, the university sends the confirmation email. The process ends when the confirmation email is sent.",
     prompt_hl_en: "A student wants to apply for a university scholarship. The student uploads the application form. The scholarship office checks whether all required documents are attached. <mark class='hl-loop'>[XOR LOOP] If any document is missing, the student must upload the missing files and the office checks the application again.</mark> Once all documents are complete, the office approves eligibility. <mark class='hl-and'>[AND PARALLEL] After eligibility is approved, the finance office prepares the payment transfer and the student office issues the official scholarship certificate. When both are ready,</mark> the university sends the confirmation email. The process ends when the confirmation email is sent.",
-    prompt_ru: "Студент подаёт заявку на стипендию → загружает форму → офис проверяет наличие всех документов. Если чего-то не хватает — студент догружает файлы и проверка повторяется (<b>цикл XOR</b>). Когда всё на месте — офис подтверждает право на стипендию. Затем <b>параллельно (AND)</b> бухгалтерия готовит перевод, а учебный офис оформляет сертификат. Когда готовы <b>оба</b> — университет отправляет письмо-подтверждение (конец).",
-    steps_en: [
-      "<b>Start Event (⬡):</b> 'Scholarship application needed' → <b>Function (▭):</b> 'Upload application form' → <b>Event (⬡):</b> 'Application uploaded'.",
-      "<b>Retry Loop (×):</b> Place an <b>XOR-join</b> before 'Check documents' (it merges 'Application uploaded' + loopback 'Missing files uploaded'). After 'Check documents', place an <b>XOR-split</b>: 'Documents complete' (continue) vs. 'Documents missing' → 'Upload missing files' → 'Missing files uploaded' (back to XOR-join).",
-      "<b>Approve:</b> 'Documents complete' (⬡) → 'Approve eligibility' (▭) → 'Eligibility approved' (⬡).",
-      "<b>Parallel Prep (∧):</b> Because it's an AND split (no decision!), it can legally follow the Event 'Eligibility approved' → 'Prepare payment transfer' (▭) || 'Issue scholarship certificate' (▭) → closing <b>AND-join</b> → 'Transfer and certificate ready' (⬡).",
-      "<b>Finish:</b> 'Send confirmation email' (▭) → <b>End Event (⬡):</b> 'Confirmation email sent'."
+    prompt_ru: "Студент хочет подать заявку на университетскую стипендию. Студент загружает форму заявки. Стипендиальный офис проверяет, прикреплены ли все необходимые документы. Если какой-либо документ отсутствует, студент должен загрузить недостающие файлы, и офис снова проверяет заявку. Как только все документы собраны, офис подтверждает право на стипендию (eligibility). После одобрения права на стипендию финансовый отдел готовит платёжный перевод, а студенческий офис оформляет официальный сертификат стипендиата. Когда оба готовы, университет отправляет письмо-подтверждение. Процесс заканчивается, когда письмо-подтверждение отправлено.",
+    steps: [
+      {
+        en: "<b>Start Event (⬡):</b> 'Scholarship application needed' → <b>Function (▭):</b> 'Upload application form' → <b>Event (⬡):</b> 'Application uploaded'.",
+        ru: "<b>Начальное событие (⬡):</b> «Нужна заявка на стипендию» → <b>Функция (▭):</b> «Загрузить форму заявки» → <b>Событие (⬡):</b> «Заявка загружена»."
+      },
+      {
+        en: "<b>Retry Loop (×):</b> Place an <b>XOR-join</b> before 'Check required documents' (it merges 'Application uploaded' + loopback 'Missing files uploaded'). After 'Check required documents', place an <b>XOR-split</b>: 'Documents complete' (continue) vs. 'Documents missing' → 'Upload missing files' → 'Missing files uploaded' (back to XOR-join).",
+        ru: "<b>Цикл повтора (×):</b> поставь <b>XOR-join</b> перед «Проверить документы» (он объединяет «Заявка загружена» + возврат «Недостающие файлы загружены»). После «Проверить документы» поставь <b>XOR-split</b>: «Документы полные» (идём дальше) vs «Документов не хватает» → «Загрузить недостающие файлы» → «Недостающие файлы загружены» (назад в XOR-join)."
+      },
+      {
+        en: "<b>Approve:</b> 'Documents complete' (⬡) → 'Approve eligibility' (▭) → 'Eligibility approved' (⬡).",
+        ru: "<b>Одобрение:</b> «Документы полные» (⬡) → «Одобрить право на стипендию» (▭) → «Право одобрено» (⬡)."
+      },
+      {
+        en: "<b>Parallel Prep (∧):</b> Because it is an AND split (no decision!), it can legally follow the Event 'Eligibility approved' → 'Prepare payment transfer' (▭) || 'Issue scholarship certificate' (▭) → closing <b>AND-join</b> → 'Transfer &amp; cert. ready' (⬡).",
+        ru: "<b>Параллельная подготовка (∧):</b> поскольку это AND-разветвление (без выбора!), его можно законно ставить сразу после События «Право одобрено» → «Подготовить платёжный перевод» (▭) || «Выписать сертификат» (▭) → закрывающий <b>AND-join</b> → «Перевод и сертификат готовы» (⬡)."
+      },
+      {
+        en: "<b>Finish:</b> 'Send confirmation email' (▭) → <b>End Event (⬡):</b> 'Confirmation email sent'.",
+        ru: "<b>Завершение:</b> «Отправить письмо-подтверждение» (▭) → <b>Конечное событие (⬡):</b> «Письмо-подтверждение отправлено»."
+      }
     ],
-    steps_ru: "1) Старт-событие → Upload form → Application uploaded. 2) До проверки ставим <b>XOR-join</b>, проверяем, после проверки <b>XOR-split</b> (если не хватает → догрузка → возврат в XOR-join). 3) Approve eligibility → Eligibility approved. 4) После События сразу законный <b>AND-split</b> на две параллельные функции → закрываем <b>AND-join</b> → Событие готовности. 5) Отправка письма → Финальное событие.",
-    checklist_en: "✓ Starts & ends with Event · ✓ Strict E→F→E alternation · ✓ XOR-split follows Function ('Check documents') · ✓ AND-split follows Event ('Eligibility approved') · ✓ Every connector matched (XOR/XOR, AND/AND)."
+    checklist_en: "✓ Starts & ends with Event · ✓ Strict E→F→E alternation · ✓ XOR-split follows Function ('Check required documents') · ✓ AND-split follows Event ('Eligibility approved') · ✓ Every connector matched (XOR/XOR, AND/AND).",
+    checklist_ru: "✓ Начинается и заканчивается Событием · ✓ Строгое чередование Событие→Функция→Событие · ✓ XOR-split идёт после Функции («Check required documents») · ✓ AND-split идёт после События («Eligibility approved») · ✓ Все коннекторы парные (XOR/XOR, AND/AND)."
   },
   {
     id: "ex2",
@@ -29,51 +44,87 @@ window.DI_EPC_PRACTICE = [
     title_ru: "Пример 2: Бронь медиа-оборудования (Ранний выход + «или ничего не нужно» через XOR→OR)",
     prompt_raw_en: "A student wants to borrow a camera kit from the media lab. The student submits a booking request. The lab assistant checks camera availability. If no camera is available, the lab assistant notifies the student and the process ends. If a camera is available, the assistant reserves it. Next, the assistant checks whether the student needs extra accessories. Depending on the project, the student may need a tripod, an external microphone, a lighting kit, or a combination of these. If the student only shoots outdoor photos, no extra accessories are needed. Once all required items are ready, the assistant hands over the kit. The process ends when the kit is handed over.",
     prompt_hl_en: "A student wants to borrow a camera kit from the media lab. The student submits a booking request. The lab assistant checks camera availability. <mark class='hl-xor'>[XOR EARLY EXIT] If no camera is available, the lab assistant notifies the student and the process ends.</mark> If a camera is available, the assistant reserves it. <mark class='hl-or'>[XOR → OR OPTIONAL + NONE] Next, the assistant checks whether the student needs extra accessories. Depending on the project, the student may need a tripod, an external microphone, a lighting kit, or a combination of these. If the student only shoots outdoor photos, no extra accessories are needed.</mark> Once all required items are ready, the assistant hands over the kit. The process ends when the kit is handed over.",
-    prompt_ru: "Студент запрашивает камеру в медиа-лабе → ассистент проверяет наличие. Если камер нет — уведомляет студента и <b>процесс сразу заканчивается (ранний выход)</b>. Если есть — бронирует. Затем проверяет, нужны ли допы: <b>штатив, микрофон, свет или комбинация — ИЛИ ничего (если уличная съёмка)</b> → делаем чистый паттерн <b>XOR → OR</b>! Когда всё готово — выдаёт комплект (конец).",
-    steps_en: [
-      "<b>Availability Check + Early Exit (×):</b> 'Check camera availability' (▭) → <b>XOR-split</b> → Right branch: 'Camera unavailable' (⬡) → 'Notify student' (▭) → <b>End Event (⬡): 'Request rejected'</b> (early exit — clean separate end event!).",
-      "<b>Reserve:</b> Left branch: 'Camera available' (⬡) → 'Reserve camera' (▭) → 'Camera reserved' (⬡).",
-      "<b>Optional Extras + 'None Needed' (XOR → OR):</b> Put a Function 'Check accessory needs' (▭) → <b>XOR-split</b>:<br>• Left: 'No extras needed' (⬡) → goes straight to closing <b>XOR-join</b>!<br>• Right: 'Extras needed' (⬡) → 'Identify required accessories' (▭) → <b>OR-split (∨)</b> → 3 branches (Tripod / Mic / Light: each Event → Function) → <b>OR-join (∨)</b> → 'Accessories prepared' (⬡) → merges into closing <b>XOR-join</b>!",
-      "<b>Finish:</b> Closing <b>XOR-join</b> (merges two Events!) → 'Hand over camera kit' (▭) → <b>End Event (⬡): 'Camera kit handed over'</b>."
+    prompt_ru: "Студент хочет взять напрокат комплект камеры в медиа-лаборатории. Студент подаёт заявку на бронирование. Ассистент лаборатории проверяет наличие камеры. Если свободной камеры нет, ассистент уведомляет студента, и процесс заканчивается. Если камера доступна, ассистент её бронирует. Далее ассистент проверяет, нужны ли студенту дополнительные аксессуары. В зависимости от проекта студенту могут понадобиться штатив, внешний микрофон, комплект освещения или их комбинация. Если студент снимает только на улице, дополнительные аксессуары не нужны. Как только все необходимые предметы готовы, ассистент выдаёт комплект. Процесс заканчивается, когда комплект выдан.",
+    steps: [
+      {
+        en: "<b>Availability Check + Early Exit (×):</b> 'Check camera availability' (▭) → <b>XOR-split</b> → Right branch: 'Camera unavailable' (⬡) → 'Notify student of unavailability' (▭) → <b>End Event (⬡): 'Request rejected (Process ends)'</b> (clean separate early exit!).",
+        ru: "<b>Проверка наличия + ранний выход (×):</b> «Проверить наличие камеры» (▭) → <b>XOR-split</b> → правая ветка: «Камера недоступна» (⬡) → «Уведомить студента» (▭) → <b>Конечное событие (⬡): «Заявка отклонена (конец процесса)»</b> (чистый отдельный ранний выход!)."
+      },
+      {
+        en: "<b>Reserve:</b> Left branch: 'Camera available' (⬡) → 'Reserve camera' (▭) → 'Camera reserved' (⬡).",
+        ru: "<b>Бронирование:</b> левая ветка: «Камера доступна» (⬡) → «Забронировать камеру» (▭) → «Камера забронирована» (⬡)."
+      },
+      {
+        en: "<b>Optional Extras + 'None Needed' (XOR → OR):</b> Put a Function 'Check accessory needs' (▭) → <b>XOR-split</b>: Left = 'No extras needed' (⬡) → straight to closing <b>XOR-join</b>; Right = 'Extras needed' (⬡) → 'Identify required accessories' (▭) → <b>OR-split (∨)</b> → 3 branches (Tripod / External mic / Lighting kit: each Event → Function) → <b>OR-join (∨)</b> → 'Accessories prepared' (⬡) → merges into closing <b>XOR-join</b>!",
+        ru: "<b>Опциональные допы + «ничего не нужно» (XOR → OR):</b> ставим Функцию «Проверить потребность в аксессуарах» (▭) → <b>XOR-split</b>: слева «Допы не нужны» (⬡) → прямо в закрывающий <b>XOR-join</b>; справа «Допы нужны» (⬡) → «Определить нужные аксессуары» (▭) → <b>OR-split (∨)</b> → 3 ветки (штатив / микрофон / свет: везде Событие → Функция) → <b>OR-join (∨)</b> → «Аксессуары подготовлены» (⬡) → входит в закрывающий <b>XOR-join</b>!"
+      },
+      {
+        en: "<b>Finish:</b> Closing <b>XOR-join</b> (merges two Events!) → 'Hand over camera kit' (▭) → <b>End Event (⬡): 'Camera kit handed over'</b>.",
+        ru: "<b>Завершение:</b> закрывающий <b>XOR-join</b> (объединяет два События!) → «Выдать комплект камеры» (▭) → <b>Конечное событие (⬡): «Комплект камеры выдан»</b>."
+      }
     ],
-    steps_ru: "1) Проверка камеры → XOR-split: справа ранний выход (Notify → Request rejected), слева бронь. 2) <b>Фишка примера</b>: перед опциями ставим Функцию 'Check accessory needs' → XOR (No extras vs Extras needed → Identify → OR на 3 ветки → OR-join → Accessories prepared) → закрывающий XOR-join! 3) Выдача комплекта → Финальное событие.",
-    checklist_en: "✓ Two valid End Events (early exit + normal completion) · ✓ NO Event→XOR/OR split (Function precedes every decision!) · ✓ Clean XOR→OR handles 'none needed' unambiguously · ✓ All joins match splits."
+    checklist_en: "✓ Two valid End Events (early exit + normal completion) · ✓ NO Event→XOR/OR split (Function precedes every decision!) · ✓ Clean XOR→OR handles 'none needed' unambiguously · ✓ All joins match splits.",
+    checklist_ru: "✓ Два корректных конечных События (ранний выход + обычное завершение) · ✓ Нет запрещённых Event→XOR/OR split (перед каждым решением стоит Функция!) · ✓ Чистый паттерн XOR→OR однозначно решает «ничего не нужно» · ✓ Все join совпадают со split."
   },
   {
     id: "ex3",
     level: "Level 3 · Exam Classic",
     badgeColor: "#d97706",
     title_en: "Example 3: University Startup Pitch Night (Parallel AND with 2 Independent Loops + Nested XOR)",
-    title_ru: "Пример 3: Startup Pitch Night (Параллельные проверки AND с 2 независимыми циклами — точный стиль E3/E5/E6!)",
+    title_ru: "Пример 3: Startup Pitch Night (Параллельные проверки AND с 2 независимыми циклами + вложенный XOR)",
     prompt_raw_en: "An entrepreneurship club wants to host a Startup Pitch Night. The organizer submits the event plan and the campus office reserves the hall. After the hall is reserved, two checks start in parallel: the IT unit tests the AV system, while the faculty coordinator confirms the jury panel. Both checks must succeed before the event can be approved. If the AV test fails, IT fixes the equipment and repeats the AV test. If a judge declines, the coordinator either invites a replacement judge or shortens the jury panel, and then confirms the jury panel again. Once both checks succeed, the office approves the Pitch Night and publishes the schedule. The process ends when the schedule is published.",
     prompt_hl_en: "An entrepreneurship club wants to host a Startup Pitch Night. The organizer submits the event plan and the campus office reserves the hall. <mark class='hl-and'>[AND PARALLEL] After the hall is reserved, two checks start in parallel: the IT unit tests the AV system, while the faculty coordinator confirms the jury panel. Both checks must succeed before the event can be approved.</mark> <mark class='hl-loop'>[LEFT LOOP] If the AV test fails, IT fixes the equipment and repeats the AV test.</mark> <mark class='hl-loop'>[RIGHT LOOP + NESTED XOR] If a judge declines, the coordinator either invites a replacement judge or shortens the jury panel, and then confirms the jury panel again.</mark> Once both checks succeed, the office approves the Pitch Night and publishes the schedule. The process ends when the schedule is published.",
-    prompt_ru: "Самый частый паттерн экзамена (как E2, E3, E5, E6)! После брони зала <b>параллельно (AND)</b> стартуют 2 проверки: (1) IT проверяет звук/видео — если сбой, чинит и повторяет <b>свой</b> цикл; (2) координатор подтверждает жюри — если судья отказал, выбирает <b>(вложенный XOR!)</b> пригласить замену ИЛИ сократить жюри, и повторяет <b>свой</b> цикл. Только когда обе ветки прошли — сходятся в <b>AND-join</b> → Approve → Publish schedule.",
-    steps_en: [
-      "<b>Open Parallel Checks (∧):</b> 'Start parallel checks' (▭) → <b>AND-split</b> → Left Event 'AV check started' (⬡) & Right Event 'Jury check started' (⬡).",
-      "<b>Left Branch Loop (IT):</b> <b>XOR-join</b> (merges 'AV check started' + 'AV fixed') → 'Test AV system' (▭) → <b>XOR-split</b>: 'AV test passed' (⬡ → goes to closing AND-join!) vs. 'AV test failed' (⬡) → 'Fix AV equipment' (▭) → 'AV fixed' (⬡ → loops back to Left XOR-join!).",
-      "<b>Right Branch Loop + Nested XOR (Jury):</b> <b>XOR-join</b> (merges 'Jury check started' + 'Jury updated') → 'Confirm jury panel' (▭) → <b>XOR-split</b>: 'Jury confirmed' (⬡ → goes to closing AND-join!) vs. 'Judge declined' (⬡) → 'Choose jury remedy' (▭) → <b>nested XOR-split</b> ('Replacement chosen' → 'Invite replacement' || 'Shorter panel chosen' → 'Shorten jury panel') → <b>nested XOR-join</b> → 'Jury updated' (⬡ → loops back to Right XOR-join!).",
-      "<b>Synchronize & Finish:</b> Closing <b>AND-join (∧)</b> merges ONLY the two passing Events ('AV test passed' + 'Jury confirmed') → 'Approve Pitch Night' (▭) → 'Pitch Night approved' (⬡) → 'Publish schedule' (▭) → <b>End Event: 'Schedule published'</b>."
+    prompt_ru: "Клуб предпринимательства хочет провести вечер стартап-питчей (Startup Pitch Night). Организатор подаёт план мероприятия, и офис кампуса бронирует зал. После бронирования зала параллельно запускаются две проверки: IT-отдел тестирует аудио/видеосистему (AV), а координатор факультета подтверждает состав жюри. Обе проверки должны пройти успешно, прежде чем мероприятие будет одобрено. Если тест AV провален, IT чинит оборудование и повторяет тест AV. Если судья отказывается, координатор либо приглашает судью на замену, либо сокращает состав жюри, а затем снова подтверждает состав жюри. Как только обе проверки успешны, офис одобряет Pitch Night и публикует расписание. Процесс заканчивается, когда расписание опубликовано.",
+    steps: [
+      {
+        en: "<b>Open Parallel Checks (∧):</b> 'Reserve hall &amp; start parallel checks' (▭) → <b>AND-split</b> → Left Event 'AV check started' (⬡) &amp; Right Event 'Jury check started' (⬡).",
+        ru: "<b>Запуск параллельных проверок (∧):</b> «Забронировать зал и запустить параллельные проверки» (▭) → <b>AND-split</b> → левое Событие «Проверка AV начата» (⬡) и правое Событие «Проверка жюри начата» (⬡)."
+      },
+      {
+        en: "<b>Left Branch Loop (IT):</b> <b>XOR-join</b> (merges 'AV check started' + 'AV equipment fixed') → 'Test AV system' (▭) → <b>XOR-split</b>: 'AV test passed' (⬡ → goes to closing AND-join!) vs. 'AV test failed' (⬡) → 'Fix AV equipment' (▭) → 'AV equipment fixed' (⬡ → loops back to Left XOR-join!).",
+        ru: "<b>Цикл в левой ветке (IT):</b> <b>XOR-join</b> (объединяет «Проверка AV начата» + «Оборудование AV починено») → «Тестировать систему AV» (▭) → <b>XOR-split</b>: «Тест AV пройден» (⬡ → идёт в закрывающий AND-join!) vs «Тест AV провален» (⬡) → «Починить оборудование AV» (▭) → «Оборудование AV починено» (⬡ → возвращается в левый XOR-join!)."
+      },
+      {
+        en: "<b>Right Branch Loop + Nested XOR (Jury):</b> <b>XOR-join</b> (merges 'Jury check started' + 'Jury panel updated') → 'Confirm jury panel' (▭) → <b>XOR-split</b>: 'Jury confirmed' (⬡ → goes to closing AND-join!) vs. 'Judge declined' (⬡) → 'Choose jury remedy' (▭) → <b>nested XOR-split</b> ('Replacement selected' → 'Invite replacement' || 'Shorter panel selected' → 'Shorten jury panel') → <b>nested XOR-join</b> → 'Jury panel updated' (⬡ → loops back to Right XOR-join!).",
+        ru: "<b>Цикл в правой ветке + вложенный XOR (жюри):</b> <b>XOR-join</b> (объединяет «Проверка жюри начата» + «Состав жюри обновлён») → «Подтвердить жюри» (▭) → <b>XOR-split</b>: «Жюри подтверждено» (⬡ → идёт в закрывающий AND-join!) vs «Судья отказался» (⬡) → «Выбрать способ решения по жюри» (▭) → <b>вложенный XOR-split</b> («Выбрана замена» → «Пригласить замену» || «Выбрано сокращение» → «Сократить жюри») → <b>вложенный XOR-join</b> → «Состав жюри обновлён» (⬡ → возвращается в правый XOR-join!)."
+      },
+      {
+        en: "<b>Synchronize &amp; Finish:</b> Closing <b>AND-join (∧)</b> merges ONLY the two passing Events ('AV test passed' + 'Jury confirmed') → 'Approve Pitch Night' (▭) → 'Pitch Night approved' (⬡) → 'Publish schedule' (▭) → <b>End Event: 'Schedule published'</b>.",
+        ru: "<b>Синхронизация и завершение:</b> закрывающий <b>AND-join (∧)</b> объединяет ТОЛЬКО два успешных События («Тест AV пройден» + «Жюри подтверждено») → «Одобрить Pitch Night» (▭) → «Pitch Night одобрен» (⬡) → «Опубликовать расписание» (▭) → <b>Конечное событие: «Расписание опубликовано»</b>."
+      }
     ],
-    steps_ru: "Обрати внимание на главный трюк из E3/E5/E6: после <b>AND-split</b> в КАЖДОЙ ветке стоит свой отдельный <b>XOR-join</b> для возврата (чтобы не повторять чужую ветку, если сломалась только твоя!), а внутри правой ветки перед выбором «замена ИЛИ сократить» стоит Функция 'Choose jury remedy' → вложенный XOR!",
-    checklist_en: "✓ Each parallel branch has its own independent retry loop · ✓ Nested XOR remedy inside Right loop is preceded by a Function · ✓ Only passing Events enter closing AND-join · ✓ Zero syntax errors."
+    checklist_en: "✓ Each parallel branch has its own independent retry loop · ✓ Nested XOR remedy inside Right loop is preceded by a Function · ✓ Only passing Events enter closing AND-join · ✓ Zero syntax errors.",
+    checklist_ru: "✓ У каждой параллельной ветки свой независимый цикл доработки · ✓ Перед вложенным XOR в правой ветке стоит Функция · ✓ В закрывающий AND-join входят только успешные События · ✓ Ноль синтаксических ошибок."
   },
   {
     id: "ex4",
     level: "Level 4 · Boss Exam",
     badgeColor: "#9333ea",
     title_en: "Example 4: Custom Laptop Order (Stock Branch + Quality Loop + AND with Nested XOR Payment)",
-    title_ru: "Пример 4: Заказ кастомного ноутбука (Склад + Цикл качества + AND с вложенным XOR оплаты — стиль Car Rental + Order #2!)",
+    title_ru: "Пример 4: Заказ кастомного ноутбука (Склад + Цикл качества + AND с вложенным XOR оплаты)",
     prompt_raw_en: "A company receives a custom laptop order. A clerk checks whether all components are in stock. If some components are missing, the purchasing team orders them and waits until they arrive. Once all components are ready, technicians assemble and test the laptop. If the quality test fails, technicians repair the defect and test the laptop again. Once the laptop passes the quality test, two activities happen at the same time: the warehouse packs the laptop and prints the shipping label, while the customer pays the invoice either by credit card or by bank transfer. When both the package is ready and payment is confirmed, the company dispatches the laptop. The process ends when the laptop is dispatched.",
     prompt_hl_en: "A company receives a custom laptop order. A clerk checks whether all components are in stock. <mark class='hl-xor'>[XOR SKIP/BUY] If some components are missing, the purchasing team orders them and waits until they arrive.</mark> Once all components are ready, technicians assemble and test the laptop. <mark class='hl-loop'>[XOR QUALITY LOOP] If the quality test fails, technicians repair the defect and test the laptop again.</mark> <mark class='hl-and'>[AND WITH NESTED XOR] Once the laptop passes the quality test, two activities happen at the same time: the warehouse packs the laptop and prints the shipping label, while the customer pays the invoice <mark class='hl-xor'>either by credit card or by bank transfer</mark>. When both the package is ready and payment is confirmed,</mark> the company dispatches the laptop. The process ends when the laptop is dispatched.",
-    prompt_ru: "Комбо из <b>Process #2 (Order)</b> и <b>Process #4 (Car Rental)</b>! 1) Проверка склада (если деталей нет — докупаем, если есть — идём сразу дальше). 2) Сборка и тест качества с <b>циклом доработки</b> (как в конце E6!). 3) <b>Параллельный AND</b>: слева упаковка, справа <b>вложенный XOR оплаты (карта ИЛИ перевод)</b> → обе ветки сходятся в <b>AND-join</b> → Отправка → Конец.",
-    steps_en: [
-      "<b>Stock Check (×):</b> 'Check component stock' (▭) → <b>XOR-split</b>: 'All parts in stock' (⬡) vs. 'Parts missing' (⬡) → 'Order missing parts' (▭) → 'Missing parts arrived' (⬡).",
-      "<b>3-Input XOR-Join for Assembly + Quality Loop:</b> Merge 'All parts in stock', 'Missing parts arrived', AND loopback 'Defect repaired' into ONE <b>XOR-join</b> → 'Assemble and test laptop' (▭) → <b>XOR-split</b>: 'Quality failed' (⬡) → 'Repair defect' (▭) → 'Defect repaired' (⬡ → back to XOR-join!) vs. 'Quality passed' (⬡).",
-      "<b>Parallel AND with Nested XOR Payment:</b> 'Quality passed' (⬡) → <b>AND-split (∧)</b>:<br>• Left: 'Pack laptop &amp; print label' (▭) → 'Package ready' (⬡).<br>• Right: 'Select payment method' (▭) → <b>XOR-split</b> ('Card selected' → 'Pay by card' || 'Transfer selected' → 'Pay by transfer') → <b>XOR-join</b> → 'Payment confirmed' (⬡).",
-      "<b>Synchronize & Dispatch:</b> Closing <b>AND-join (∧)</b> merges 'Package ready' (⬡) + 'Payment confirmed' (⬡) → 'Dispatch laptop' (▭) → <b>End Event: 'Laptop dispatched'</b>."
+    prompt_ru: "Компания получает заказ на кастомный ноутбук. Сотрудник проверяет, есть ли все комплектующие на складе. Если каких-то деталей не хватает, отдел закупок заказывает их и ждёт прибытия. Как только все комплектующие готовы, техники собирают и тестируют ноутбук. Если тест качества провален, техники устраняют дефект и снова тестируют ноутбук. Как только ноутбук проходит тест качества, одновременно происходят два действия: склад упаковывает ноутбук и печатает транспортную этикетку, а клиент оплачивает счёт либо банковской картой, либо банковским переводом. Когда и посылка готова, и оплата подтверждена, компания отправляет ноутбук. Процесс заканчивается, когда ноутбук отправлен.",
+    steps: [
+      {
+        en: "<b>Stock Check (×):</b> 'Check component stock' (▭) → <b>XOR-split</b>: 'All parts in stock' (⬡) vs. 'Parts missing' (⬡) → 'Order missing components' (▭) → 'Missing parts arrived' (⬡).",
+        ru: "<b>Проверка склада (×):</b> «Проверить наличие комплектующих» (▭) → <b>XOR-split</b>: «Все детали в наличии» (⬡) vs «Деталей не хватает» (⬡) → «Заказать недостающие детали» (▭) → «Недостающие детали прибыли» (⬡)."
+      },
+      {
+        en: "<b>3-Input XOR-Join for Assembly + Quality Loop:</b> Merge 'All parts in stock', 'Missing parts arrived', AND loopback 'Defect repaired' into ONE <b>XOR-join</b> → 'Assemble &amp; test laptop' (▭) → <b>XOR-split</b>: 'Quality test failed' (⬡) → 'Repair defect' (▭) → 'Defect repaired' (⬡ → back to XOR-join!) vs. 'Quality test passed' (⬡).",
+        ru: "<b>3-входовый XOR-join для сборки + цикла качества:</b> объединяем «Все детали в наличии», «Недостающие детали прибыли» И возврат «Дефект исправлен» в ОДИН <b>XOR-join</b> → «Собрать и протестировать ноутбук» (▭) → <b>XOR-split</b>: «Тест качества провален» (⬡) → «Устранить дефект» (▭) → «Дефект исправлен» (⬡ → назад в XOR-join!) vs «Тест качества пройден» (⬡)."
+      },
+      {
+        en: "<b>Parallel AND with Nested XOR Payment:</b> 'Quality test passed' (⬡) → <b>AND-split (∧)</b>: Left = 'Pack laptop &amp; print label' (▭) → 'Package ready' (⬡); Right = 'Select payment method' (▭) → <b>XOR-split</b> ('Card selected' → 'Pay by credit card' || 'Bank transfer selected' → 'Pay by bank transfer') → <b>XOR-join</b> → 'Payment confirmed' (⬡).",
+        ru: "<b>Параллельный AND с вложенным XOR оплаты:</b> «Тест качества пройден» (⬡) → <b>AND-split (∧)</b>: слева «Упаковать ноутбук и напечатать этикетку» (▭) → «Посылка готова» (⬡); справа «Выбрать способ оплаты» (▭) → <b>XOR-split</b> («Выбрана карта» → «Оплатить картой» || «Выбран перевод» → «Оплатить переводом») → <b>XOR-join</b> → «Оплата подтверждена» (⬡)."
+      },
+      {
+        en: "<b>Synchronize &amp; Dispatch:</b> Closing <b>AND-join (∧)</b> merges 'Package ready' (⬡) + 'Payment confirmed' (⬡) → 'Dispatch laptop' (▭) → <b>End Event: 'Laptop dispatched'</b>.",
+        ru: "<b>Синхронизация и отправка:</b> закрывающий <b>AND-join (∧)</b> объединяет «Посылка готова» (⬡) + «Оплата подтверждена» (⬡) → «Отправить ноутбук» (▭) → <b>Конечное событие: «Ноутбук отправлен»</b>."
+      }
     ],
-    steps_ru: "Смотри, как изящно работает <b>XOR-join с 3 входами</b> перед 'Assemble and test laptop' (как в E6!): туда входят «детали были на складе», «детали докупили» И «дефект исправлен». А внизу — точная копия паттерна оплаты из Car Rental: внутри AND справа сидит вложенный XOR (карта vs перевод)!",
-    checklist_en: "✓ 3-input XOR-join cleanly handles both stock branches AND quality loop · ✓ Nested XOR payment inside right AND branch has Function before split · ✓ Closing AND-join waits for BOTH package & payment."
+    checklist_en: "✓ 3-input XOR-join cleanly handles both stock branches AND quality loop · ✓ Nested XOR payment inside right AND branch has Function before split · ✓ Closing AND-join waits for BOTH package & payment.",
+    checklist_ru: "✓ 3-входовый XOR-join чисто объединяет обе ветки склада И цикл качества · ✓ Вложенный XOR оплаты в правой ветке AND имеет Функцию перед разветвлением · ✓ Закрывающий AND-join ждёт И посылку, И оплату."
   }
 ];
 
