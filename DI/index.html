@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Innovation — Exam Prep (EN + RU)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #161b2e;
+      --muted: #5a647a;
+      --border: #dfe5f0;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --ru-bg: #f3f7ff;
+      --ru-border: #6366f1;
+      --trap-bg: #fffbeb;
+      --trap-border: #d97706;
+      --trap-text: #92400e;
+      --ok: #15803d;
+      --ok-bg: #ecfdf5;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #f4f6fb 0%, #eaeff8 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Hide Russian mode */
+    body.hide-ru .ru-block,
+    body.hide-ru .opt-ru,
+    body.hide-ru .ru-inline { display: none !important; }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem 0.6rem;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: var(--primary-soft);
+    }
+    .back-link:hover { background: #e0e7ff; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .controls {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 0.4rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+      background: #f1f4fa;
+      color: #334155;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #e6ebf7; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3.5rem;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Exam Formula Banner */
+    .exam-banner {
+      background: linear-gradient(120deg, #312e81 0%, #4f46e5 60%, #0f766e 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+    }
+    .exam-banner h2 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+    .exam-banner p { margin: 0; font-size: 0.86rem; opacity: 0.92; }
+    .pill-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+      background: #fff;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .search-input {
+      flex: 1 1 200px;
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Week Section & Cards */
+    .week-section { margin-bottom: 1.5rem; }
+    .week-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2.5px solid var(--primary);
+    }
+    .week-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .week-title-en { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .week-title-ru { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 0.15rem;
+      font-size: 1.01rem;
+      color: #1e293b;
+    }
+    .card-sub-ru {
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: 0 0 0.6rem;
+    }
+    .en-list {
+      margin: 0;
+      padding-left: 1.18rem;
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+    .en-list li { margin-bottom: 0.65rem; }
+    .en-list li:last-child { margin-bottom: 0; }
+    .en-list b { color: #0f172a; }
+    .item-ru {
+      margin-top: 0.3rem;
+      padding: 0.42rem 0.68rem;
+      background: var(--ru-bg);
+      border-left: 3px solid var(--ru-border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+    body.hide-ru .item-ru { display: none !important; }
+
+    /* Clear Russian block directly below English */
+    .ru-block {
+      margin-top: 0.7rem;
+      padding: 0.62rem 0.82rem;
+      background: var(--ru-bg);
+      border-left: 3.5px solid var(--ru-border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+    .ru-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #e0e7ff;
+      padding: 0.05rem 0.42rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      vertical-align: 1px;
+    }
+
+    /* Exam Trap Box */
+    .trap-box {
+      margin-top: 0.6rem;
+      padding: 0.58rem 0.82rem;
+      background: var(--trap-bg);
+      border-left: 3.5px solid var(--trap-border);
+      border-radius: 7px;
+      font-size: 0.86rem;
+      color: var(--trap-text);
+    }
+    .trap-box .trap-ru {
+      margin-top: 0.25rem;
+      color: #78350f;
+      font-weight: 500;
+    }
+
+    /* Authors Grid & Flashcard */
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.85rem;
+    }
+    .author-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .author-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .author-name { font-weight: 800; color: var(--primary-dark); font-size: 0.98rem; }
+    .author-week {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #eef2ff;
+      color: var(--primary);
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .author-paper { font-size: 0.8rem; color: var(--muted); font-style: italic; margin-bottom: 0.45rem; }
+    .author-idea { font-size: 0.89rem; color: var(--text); margin: 0 0 0.45rem; }
+    .term-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.35rem 0; }
+    .term-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Flashcards */
+    .flash-wrap { max-width: 680px; margin: 0.5rem auto; }
+    .flash-card {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.5rem 1.4rem;
+      min-height: 230px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .flash-card.back-shown {
+      text-align: left;
+      background: #fafbff;
+    }
+    .flash-front-title { font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.4rem; }
+    .flash-hint { font-size: 0.82rem; color: var(--muted); margin-top: 0.7rem; }
+    .flash-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    /* MCQ Simulator */
+    .mcq-toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .score-banner {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .score-banner.visible { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+    .score-big { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .q-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-color: #16a34a; background: #f8fffb; }
+    .q-card.wrong { border-color: #dc2626; background: #fff9f9; }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .past-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+    .q-en { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .q-ru {
+      font-size: 0.86rem;
+      color: #3b4b75;
+      margin-bottom: 0.65rem;
+      padding: 0.32rem 0.6rem;
+      background: var(--ru-bg);
+      border-left: 3px solid var(--ru-border);
+      border-radius: 5px;
+    }
+    .opts { display: grid; gap: 0.42rem; }
+    .opt-lbl {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      padding: 0.52rem 0.68rem;
+      border: 1.5px solid #e6ebf3;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .opt-lbl:hover { background: #f5f7ff; border-color: #c7d2fe; }
+    .opt-lbl.opt-ok { background: var(--ok-bg); border-color: #22c55e; }
+    .opt-lbl.opt-bad { background: var(--bad-bg); border-color: #ef4444; }
+    .opt-lbl input { margin-top: 0.25rem; flex-shrink: 0; accent-color: var(--primary); }
+    .opt-en { font-size: 0.92rem; color: #1e293b; display: block; }
+    .opt-ru { font-size: 0.81rem; color: #475569; display: block; margin-top: 0.12rem; }
+    .q-feedback {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--ok-bg); border-left: 4px solid var(--ok); color: #14532d; }
+    .q-feedback.bad { background: var(--bad-bg); border-left: 4px solid var(--bad); color: #7f1d1d; }
+    .q-actions { margin-top: 0.6rem; display: flex; gap: 0.5rem; align-items: center; }
+
+    /* Open Questions */
+    .open-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .open-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .open-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0.7rem; }
+    .kw-chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      cursor: pointer;
+      user-select: none;
+    }
+    .kw-chip.checked { background: var(--teal); color: #fff; text-decoration: line-through; }
+    .open-practice {
+      width: 100%;
+      min-height: 82px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin: 0.45rem 0 0.6rem;
+      resize: vertical;
+    }
+    .open-practice:focus { outline: none; border-color: var(--primary); }
+    .model-answer {
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      font-size: 0.91rem;
+      white-space: pre-line;
+      color: #0f172a;
+    }
+    .model-answer.hidden { display: none; }
+
+    /* EPC Section */
+    .epc-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .epc-shape-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .epc-mistakes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .mistake-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .mistake-card h4 { margin: 0 0 0.45rem; font-size: 0.93rem; color: #991b1b; }
+    .signal-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .signal-table th, .signal-table td {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .signal-table th { background: var(--primary); color: #fff; }
+    .signal-table tr:nth-child(even) { background: #f9fafc; }
+
+    .epc-viewer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .epc-viewer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1rem;
+      align-items: start;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 820px) {
+      .epc-viewer-layout { grid-template-columns: 1fr; }
+    }
+    .epc-img-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem;
+      background: #fcfdff;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .epc-img-box img {
+      max-width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .epc-img-caption {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 1.5rem;
+      overflow: auto;
+      text-align: center;
+    }
+    .lightbox.open { display: block; }
+    .lightbox img {
+      max-width: 96%;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .lightbox-svg-wrap {
+      display: none;
+      max-width: 96%;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .lightbox-svg-wrap svg { width: 100%; max-width: 980px; height: auto; }
+    .epc-practice-box {
+      background: #fff;
+      border: 2px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .epc-lvl-badge {
+      display: inline-block;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.45rem;
+    }
+    mark.hl-loop { background: #fce7f3; color: #9d174d; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    mark.hl-and  { background: #dbeafe; color: #1e40af; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    mark.hl-or   { background: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    mark.hl-xor  { background: #ede9fe; color: #5b21b6; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .epc-svg-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem;
+      background: #fcfdff;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .epc-svg-box svg { width: 100%; height: auto; max-height: 620px; display: block; margin: 0 auto; }
+    .epc-check-pill {
+      margin-top: 0.6rem;
+      padding: 0.45rem 0.7rem;
+      background: var(--ok-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: #fff;
+      color: #0f172a;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .topbar, .filter-bar, .mcq-toolbar, .open-practice, .btn, .tabs { display: none !important; }
+      .panel { display: block !important; }
+      .card, .open-card, .q-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="header-row">
+      <div class="brand">
+        <a class="back-link" href="../index.html">← Edu</a>
+        <div>
+          <h1>Digital Innovation — Exam Survival Hub</h1>
+          <div class="brand-sub">15 MCQ · 2 Open Questions · 1 EPC Task · EN Main + RU Below (Verified from all 25 PDFs)</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" id="toggle-ru-btn" class="btn active" title="Toggle Russian explanations">🇷🇺 RU: ON</button>
+        <button type="button" class="btn" onclick="window.print()">🖨 Print</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="theory">⚡ Выжимка (W2–11)</button>
+      <button type="button" class="tab-btn" data-tab="authors">📚 Авторы (21)</button>
+      <button type="button" class="tab-btn" data-tab="mcq">📝 Тест (15 MCQ)</button>
+      <button type="button" class="tab-btn" data-tab="open">✍️ 2 Open Questions</button>
+      <button type="button" class="tab-btn" data-tab="epc">🔷 EPC Задачка</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== TAB 1: THEORY CHEAT-SHEET ==================== -->
+  <section id="panel-theory" class="panel active">
+    <div class="exam-banner">
+      <div>
+        <h2>Only What Appears on the Exam — Simple English + Full Russian Below Every Point</h2>
+        <p>Every concept verified against all 25 PDFs (including professors Bolici &amp; Varone's papers). Yellow boxes = exam traps!</p>
+        <p class="ru-inline" style="margin-top:0.25rem;opacity:0.88;">Только то, что спрашивают на экзамене — простой английский + полный перевод на русском под каждым пунктом. Жёлтые блоки = экзаменационные ловушки!</p>
+      </div>
+      <div class="pill-row">
+        <span class="stat-pill">15 MCQ (A–E)</span>
+        <span class="stat-pill">2 Open Qs</span>
+        <span class="stat-pill">1 EPC Diagram</span>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="week-filters">
+      <input type="search" id="theory-search" class="search-input" placeholder="Search keyword (e.g., AI-PLE, TAM, Shop, UTAUT, selfish mining, XOR)..." />
+    </div>
+
+    <div id="theory-container"></div>
+  </section>
+
+  <!-- ==================== TAB 2: AUTHORS & FLASHCARDS ==================== -->
+  <section id="panel-authors" class="panel">
+    <div class="filter-bar">
+      <input type="search" id="author-search" class="search-input" placeholder="Search author or concept (e.g., Varone, Handa, Crowston, Rogers, Stabell)..." />
+      <button type="button" id="author-view-grid" class="btn active">📋 Cards View</button>
+      <button type="button" id="author-view-flash" class="btn">🃏 Flashcards Drill</button>
+    </div>
+
+    <div class="trap-box" style="margin-top:0;margin-bottom:1rem;">
+      <b>⚠️ Fixed Errors from Old Notes:</b> <b>Crowston &amp; Bolici (2019)</b> = Impacts of ML on Work (NOT HCI); <b>Crowston &amp; Bolici (2025)</b> = Deskilling &amp; Upskilling (NOT just coordination); <b>Handa et al. (2025)</b> = Anthropic Economic Index / 4M Claude chats (NOT hallucinations); <b>vom Brocke &amp; Schmiedel (2011)</b> = 7 BPM values (NOT CERT).
+      <div class="trap-ru ru-inline"><b>Исправлены ошибки из старых конспектов HRM/:</b> обязательно запомни реальные темы статей Bolici, Varone и Handa — старые описания были неверными!</div>
+    </div>
+
+    <div id="authors-grid" class="authors-grid"></div>
+    <div id="authors-flash" class="flash-wrap" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== TAB 3: 15 MCQ EXAM SIMULATOR ==================== -->
+  <section id="panel-mcq" class="panel">
+    <div class="mcq-toolbar">
+      <div class="pill-row">
+        <button type="button" id="mode-sim15" class="btn primary">🎯 Exam Simulator (15 Random)</button>
+        <button type="button" id="mode-past" class="btn">🔥 Past Exam Exact (14)</button>
+        <button type="button" id="mode-all" class="btn">📂 All 70 Questions</button>
+      </div>
+      <div class="pill-row">
+        <button type="button" id="mcq-check-all" class="btn primary">✅ Check All Answers</button>
+        <button type="button" id="mcq-reset" class="btn">↻ Reset</button>
+      </div>
+    </div>
+
+    <div id="mcq-topic-bar" class="filter-bar" style="display:none;"></div>
+
+    <div id="score-banner" class="score-banner">
+      <div>
+        <div class="score-big" id="score-big">0 / 15</div>
+        <div id="score-sub" style="font-size:0.86rem;color:var(--muted);"></div>
+      </div>
+      <button type="button" id="retry-wrong-btn" class="btn primary" style="display:none;">🔁 Drill Only Wrong Ones</button>
+    </div>
+
+    <div id="mcq-container"></div>
+  </section>
+
+  <!-- ==================== TAB 4: 2 OPEN QUESTIONS ==================== -->
+  <section id="panel-open" class="panel">
+    <div class="mcq-toolbar">
+      <div>
+        <strong>12 High-Probability Open Questions</strong>
+        <div style="font-size:0.82rem;color:var(--muted);">Click keyword chips as you memorize them · Hide answers to practice writing from memory!</div>
+      </div>
+      <div class="pill-row">
+        <button type="button" id="open-random2" class="btn primary">🎲 Pick 2 Random Exam Qs</button>
+        <button type="button" id="open-show-all" class="btn active">Show All 12</button>
+        <button type="button" id="open-toggle-ans" class="btn">👁 Hide/Show Model Answers</button>
+      </div>
+    </div>
+
+    <div id="open-container"></div>
+  </section>
+
+  <!-- ==================== TAB 5: EPC TASK STUDIO ==================== -->
+  <section id="panel-epc" class="panel">
+    <div class="exam-banner">
+      <div>
+        <h2>EPC Diagram Survival Guide — Score 100% on Paper</h2>
+        <p>Official Unicas syntax (BPM_EPC_Handout + E0–E6 + Car Rental). Memorize the 5 rules, 4 deadly mistakes, and practice 4 new examples!</p>
+        <p class="ru-inline" style="margin-top:0.25rem;opacity:0.88;">Полный гид по задачам EPC — официальный синтаксис Unicas, 5 железных правил, 4 смертельные ошибки, 4 новых примера с SVG-схемами и все 8 официальных решений.</p>
+      </div>
+      <div class="pill-row">
+        <span class="stat-pill">Hexagon = Event</span>
+        <span class="stat-pill">Rect = Function</span>
+        <span class="stat-pill">Circle = AND / OR / XOR</span>
+      </div>
+    </div>
+
+    <!-- 3 Core Shapes -->
+    <div class="epc-grid-3">
+      <div class="epc-shape-card">
+        <svg viewBox="0 0 210 74" width="190" height="66" aria-label="EPC Event Hexagon">
+          <polygon points="32,8 178,8 204,37 178,66 32,66 6,37" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>
+          <text x="105" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">Room reserved</text>
+          <text x="105" y="50" text-anchor="middle" font-size="10" fill="#9d174d">(Object + Past Tense)</text>
+        </svg>
+        <div style="font-weight:800;margin-top:0.2rem;">EVENT (Hexagon)</div>
+        <div style="font-size:0.84rem;color:var(--muted);">Passive state / trigger / outcome. <b>0 time &amp; 0 resources.</b> Cannot decide!</div>
+        <div class="ru-block" style="text-align:left;margin-top:0.45rem;font-size:0.8rem;"><b>Событие (шестиугольник):</b> пассивное состояние («Комната забронирована»). Решений НЕ принимает!</div>
+      </div>
+
+      <div class="epc-shape-card">
+        <svg viewBox="0 0 210 74" width="190" height="66" aria-label="EPC Function Rectangle">
+          <rect x="14" y="10" width="182" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+          <text x="105" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Reserve room</text>
+          <text x="105" y="50" text-anchor="middle" font-size="10" fill="#166534">(Verb + Object)</text>
+        </svg>
+        <div style="font-weight:800;margin-top:0.2rem;">FUNCTION (Rounded Rect)</div>
+        <div style="font-size:0.84rem;color:var(--muted);">Active task / work / decision check. <b>Consumes time &amp; resources.</b></div>
+        <div class="ru-block" style="text-align:left;margin-top:0.45rem;font-size:0.8rem;"><b>Функция (скругл. прямоугольник):</b> активное действие («Забронировать комнату»). Только ПОСЛЕ неё ставят XOR/OR!</div>
+      </div>
+
+      <div class="epc-shape-card">
+        <svg viewBox="0 0 210 74" width="190" height="66" aria-label="EPC Connectors">
+          <circle cx="42" cy="36" r="22" fill="#f8fafc" stroke="#1e293b" stroke-width="2.4"/>
+          <text x="42" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">×</text>
+          <text x="42" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">XOR (1 only)</text>
+          <circle cx="105" cy="36" r="22" fill="#f8fafc" stroke="#1e293b" stroke-width="2.4"/>
+          <text x="105" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">∨</text>
+          <text x="105" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">OR (1 or more)</text>
+          <circle cx="168" cy="36" r="22" fill="#f8fafc" stroke="#1e293b" stroke-width="2.4"/>
+          <text x="168" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">∧</text>
+          <text x="168" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">AND (ALL)</text>
+        </svg>
+        <div style="font-weight:800;margin-top:0.2rem;">CONNECTORS (Circles)</div>
+        <div style="font-size:0.84rem;color:var(--muted);">On paper, writing <b>XOR / OR / AND</b> inside the circle is 100% clear!</div>
+        <div class="ru-block" style="text-align:left;margin-top:0.45rem;font-size:0.8rem;"><b>Коннекторы:</b> XOR (строго 1 ветка), OR (1, несколько или все), AND (строго ВСЕ параллельно).</div>
+      </div>
+    </div>
+
+    <!-- 5 Golden Rules -->
+    <div class="card">
+      <h3>5 Ironclad EPC Rules (Break One = Lose Points!)</h3>
+      <div class="card-sub-ru ru-inline">5 железных правил EPC — нарушил хотя бы одно, сразу режут баллы</div>
+      <div id="epc-rules-list"></div>
+    </div>
+
+    <!-- 4 Deadly Mistakes SVG Visual Comparison -->
+    <h3 style="margin:1.2rem 0 0.6rem;color:#991b1b;">❌ 4 Deadly Exam Mistakes vs. ✅ Correct Syntax</h3>
+    <div class="epc-mistakes-grid">
+      <div class="mistake-card">
+        <h4>1. Two Functions in a Row (No Event Between!)</h4>
+        <svg viewBox="0 0 340 128" width="100%" aria-label="Mistake 1">
+          <!-- Wrong -->
+          <text x="8" y="16" font-size="11" font-weight="800" fill="#b91c1c">❌ WRONG</text>
+          <rect x="8" y="24" width="118" height="32" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="67" y="44" text-anchor="middle" font-size="10" fill="#7f1d1d">Send request</text>
+          <line x1="126" y1="40" x2="178" y2="40" stroke="#dc2626" stroke-width="2"/>
+          <polygon points="178,36 186,40 178,44" fill="#dc2626"/>
+          <rect x="188" y="24" width="136" height="32" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="256" y="44" text-anchor="middle" font-size="10" fill="#7f1d1d">Check availability</text>
+          <!-- Right -->
+          <text x="8" y="78" font-size="11" font-weight="800" fill="#15803d">✅ RIGHT</text>
+          <rect x="8" y="86" width="84" height="32" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="50" y="106" text-anchor="middle" font-size="9.5" fill="#14532d">Send request</text>
+          <line x1="92" y1="102" x2="112" y2="102" stroke="#15803d" stroke-width="1.8"/>
+          <polygon points="111,98 118,102 111,106" fill="#15803d"/>
+          <polygon points="130,86 198,86 210,102 198,118 130,118 118,102" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+          <text x="164" y="105" text-anchor="middle" font-size="9.5" fill="#831843">Request sent</text>
+          <line x1="210" y1="102" x2="230" y2="102" stroke="#15803d" stroke-width="1.8"/>
+          <polygon points="229,98 236,102 229,106" fill="#15803d"/>
+          <rect x="236" y="86" width="98" height="32" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="285" y="106" text-anchor="middle" font-size="9.5" fill="#14532d">Check room</text>
+        </svg>
+        <div class="ru-block" style="font-size:0.8rem;margin-top:0.35rem;">Между двумя действиями ВСЕГДА вставляй Событие-шестиугольник!</div>
+      </div>
+
+      <div class="mistake-card">
+        <h4>2. Event → XOR / OR Split (Events CANNOT Decide!)</h4>
+        <svg viewBox="0 0 340 128" width="100%" aria-label="Mistake 2">
+          <!-- Wrong -->
+          <text x="8" y="16" font-size="11" font-weight="800" fill="#b91c1c">❌ WRONG (Passive event cannot split XOR/OR!)</text>
+          <polygon points="20,24 114,24 126,40 114,56 20,56 8,40" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="67" y="43" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Room reserved</text>
+          <line x1="126" y1="40" x2="152" y2="40" stroke="#dc2626" stroke-width="2"/>
+          <circle cx="166" cy="40" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="166" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">∨</text>
+          <line x1="179" y1="35" x2="220" y2="28" stroke="#dc2626" stroke-width="1.8"/>
+          <line x1="179" y1="45" x2="220" y2="52" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="226" y="44" font-size="10" fill="#991b1b">Snacks / Chairs</text>
+          <!-- Right -->
+          <text x="8" y="78" font-size="11" font-weight="800" fill="#15803d">✅ RIGHT (Function makes decision → XOR/OR → Events)</text>
+          <rect x="8" y="86" width="122" height="32" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="69" y="106" text-anchor="middle" font-size="9.5" fill="#14532d">Determine setup needs</text>
+          <line x1="130" y1="102" x2="152" y2="102" stroke="#15803d" stroke-width="1.8"/>
+          <circle cx="166" cy="102" r="13" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+          <text x="166" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">∨</text>
+          <line x1="179" y1="96" x2="210" y2="90" stroke="#15803d" stroke-width="1.8"/>
+          <line x1="179" y1="108" x2="210" y2="114" stroke="#15803d" stroke-width="1.8"/>
+          <text x="215" y="93" font-size="9.5" font-weight="700" fill="#831843">⬡ Snacks needed</text>
+          <text x="215" y="117" font-size="9.5" font-weight="700" fill="#831843">⬡ Chairs needed</text>
+        </svg>
+        <div class="ru-block" style="font-size:0.8rem;margin-top:0.35rem;">Перед каждым XOR-split и OR-split ОБЯЗАТЕЛЬНО ставь Функцию («Check...» / «Determine...»)! После События можно ТОЛЬКО AND!</div>
+      </div>
+
+      <div class="mistake-card">
+        <h4>3. Retry Loop WITHOUT an XOR Join Before the Check</h4>
+        <svg viewBox="0 0 340 128" width="100%" aria-label="Mistake 3">
+          <text x="8" y="15" font-size="11" font-weight="800" fill="#15803d">✅ RIGHT LOOP PATTERN (Memorize This!)</text>
+          <polygon points="18,24 94,24 104,38 94,52 18,52 8,38" fill="#fce7f3" stroke="#be185d" stroke-width="1.7"/>
+          <text x="56" y="41" text-anchor="middle" font-size="9" fill="#831843">Req. sent</text>
+          <line x1="104" y1="38" x2="122" y2="38" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="136" cy="38" r="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="136" y="42" text-anchor="middle" font-size="12" font-weight="800">×</text>
+          <line x1="148" y1="38" x2="168" y2="38" stroke="#334155" stroke-width="1.8"/>
+          <rect x="168" y="24" width="76" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.7"/>
+          <text x="206" y="41" text-anchor="middle" font-size="9" fill="#14532d">Check room</text>
+          <line x1="244" y1="38" x2="262" y2="38" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="275" cy="38" r="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="275" y="42" text-anchor="middle" font-size="12" font-weight="800">×</text>
+          <!-- OK right -->
+          <line x1="287" y1="38" x2="332" y2="38" stroke="#15803d" stroke-width="1.8"/>
+          <text x="310" y="32" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">OK →</text>
+          <!-- Fail loop bottom -->
+          <line x1="275" y1="50" x2="275" y2="96" stroke="#b91c1c" stroke-width="1.7"/>
+          <polygon points="240,84 310,84 318,96 310,108 240,108 232,96" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+          <text x="275" y="99" text-anchor="middle" font-size="8.5" fill="#831843">Unavailable</text>
+          <line x1="232" y1="96" x2="210" y2="96" stroke="#334155" stroke-width="1.7"/>
+          <rect x="136" y="83" width="74" height="26" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+          <text x="173" y="99" text-anchor="middle" font-size="8.5" fill="#14532d">New date</text>
+          <line x1="136" y1="96" x2="110" y2="96" stroke="#334155" stroke-width="1.7"/>
+          <polygon points="36,84 102,84 110,96 102,108 36,108 28,96" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+          <text x="69" y="99" text-anchor="middle" font-size="8.5" fill="#831843">Date chosen</text>
+          <path d="M 69 84 L 69 65 L 136 65 L 136 51" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polygon points="132,54 136,48 140,54" fill="#4f46e5"/>
+        </svg>
+        <div class="ru-block" style="font-size:0.8rem;margin-top:0.35rem;"><b>Золотой шаблон цикла:</b> ДО функции проверки ставь <b>XOR-join</b> (туда входит и старт, и возврат цикла!), ПОСЛЕ проверки — <b>XOR-split</b>!</div>
+      </div>
+
+      <div class="mistake-card">
+        <h4>4. Optional Extras + "Or None Needed" (Clean XOR → OR)</h4>
+        <svg viewBox="0 0 340 128" width="100%" aria-label="Mistake 4">
+          <text x="8" y="15" font-size="11" font-weight="800" fill="#15803d">✅ CLEANEST PATTERN (Used in E3, E5, E6)</text>
+          <rect x="8" y="48" width="70" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+          <text x="43" y="65" text-anchor="middle" font-size="8.5" fill="#14532d">Check needs</text>
+          <line x1="78" y1="62" x2="94" y2="62" stroke="#334155" stroke-width="1.6"/>
+          <circle cx="106" cy="62" r="11" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="106" y="66" text-anchor="middle" font-size="11" font-weight="800">×</text>
+          <!-- Top branch: none -->
+          <path d="M 106 51 L 106 32 L 288 32 L 288 51" fill="none" stroke="#334155" stroke-width="1.6"/>
+          <polygon points="154,22 238,22 246,32 238,42 154,42 146,32" fill="#fce7f3" stroke="#be185d" stroke-width="1.4"/>
+          <text x="196" y="35" text-anchor="middle" font-size="8.5" fill="#831843">No extras needed</text>
+          <!-- Bottom branch: extras -> OR -->
+          <path d="M 106 73 L 106 94 L 122 94" fill="none" stroke="#334155" stroke-width="1.6"/>
+          <rect x="122" y="81" width="52" height="26" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+          <text x="148" y="97" text-anchor="middle" font-size="8">Pick items</text>
+          <line x1="174" y1="94" x2="188" y2="94" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="198" cy="94" r="10" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+          <text x="198" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">∨</text>
+          <line x1="208" y1="89" x2="238" y2="85" stroke="#4f46e5" stroke-width="1.4"/>
+          <line x1="208" y1="99" x2="238" y2="103" stroke="#4f46e5" stroke-width="1.4"/>
+          <circle cx="248" cy="94" r="10" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+          <text x="248" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">∨</text>
+          <path d="M 258 94 L 288 94 L 288 73" fill="none" stroke="#334155" stroke-width="1.6"/>
+          <!-- Closing XOR -->
+          <circle cx="288" cy="62" r="11" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="288" y="66" text-anchor="middle" font-size="11" font-weight="800">×</text>
+          <line x1="299" y1="62" x2="332" y2="62" stroke="#15803d" stroke-width="1.8"/>
+          <text x="317" y="55" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">Next →</text>
+        </svg>
+        <div class="ru-block" style="font-size:0.8rem;margin-top:0.35rem;">Если в тексте «могут понадобиться A, B, C или ничего» — сначала <b>XOR</b> (нужны / не нужны), а внутри ветки «нужны» — <b>OR</b>!</div>
+      </div>
+    </div>
+
+    <!-- Signal Words Table -->
+    <h3 style="margin:1.2rem 0 0.55rem;">🔍 5-Step Paper Recipe: Translate Exam Words Straight Into EPC</h3>
+    <table class="signal-table">
+      <thead>
+        <tr>
+          <th style="width:36%;">Exam Text Signal Phrase</th>
+          <th style="width:30%;">EPC Pattern to Draw</th>
+          <th style="width:34%;">Пояснение (RU)</th>
+        </tr>
+      </thead>
+      <tbody id="epc-signals-body"></tbody>
+    </table>
+
+    <!-- NEW: Interactive 4-Example EPC Practice Lab -->
+    <div class="epc-practice-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.5rem;">
+        <div>
+          <h3 style="margin:0;color:var(--primary-dark);">🧪 EPC Practice Lab — 4 New Exam-Style Problems (Easy → Boss)</h3>
+          <div style="font-size:0.84rem;color:var(--muted);">Try sketching on paper first, toggle Signal Words to spot connectors, then reveal the 100% verified SVG diagram!</div>
+        </div>
+        <div class="pill-row">
+          <button type="button" id="epc-hl-toggle" class="btn active" style="font-size:0.8rem;">🔍 Signal Words: ON</button>
+          <button type="button" id="epc-sol-toggle" class="btn primary" style="font-size:0.8rem;">👁 Hide/Show SVG Solution</button>
+        </div>
+      </div>
+      <div class="pill-row" id="epc-practice-tabs"></div>
+      <div class="epc-viewer-layout" id="epc-practice-content"></div>
+    </div>
+
+    <!-- Official Solutions Interactive Viewer -->
+    <div class="epc-viewer">
+      <h3 style="margin:0 0 0.25rem;">🖼️ Official Professor Solutions Viewer (E0–E6 + Car Rental)</h3>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:0.65rem;">Select any exercise below to study the exact prompt, connector logic (EN + RU), and click the diagram to zoom full-screen!</div>
+      <div class="pill-row" id="epc-ex-tabs"></div>
+      <div class="epc-viewer-layout" id="epc-ex-content"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Fullscreen Image / SVG Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+  <img id="lightbox-img" src="" alt="EPC Diagram Zoom" onclick="event.stopPropagation()" />
+  <div id="lightbox-svg" class="lightbox-svg-wrap" onclick="event.stopPropagation()"></div>
+</div>
+
+<script src="data-theory.js"></script>
+<script src="data-exam.js"></script>
+<script src="data-epc-practice.js"></script>
+<script>
+(function () {
+  // ===== STATE =====
+  let activeWeek = "all";
+  let authorMode = "grid";
+  let flashIdx = 0;
+  let flashFlipped = false;
+  let flashOrder = window.DI_AUTHORS.map((_, i) => i);
+
+  let mcqMode = "sim15"; // sim15 | past | all
+  let mcqTopic = "all";
+  let currentMcqList = [];
+  let mcqChecked = false;
+
+  let openShowAll = true;
+  let openIds = window.DI_OPEN.map(o => o.id);
+  let openAnswersVisible = true;
+
+  let activeEpcId = "e0";
+  let activePracticeId = "ex1";
+  let practiceHighlight = true;
+  let practiceShowSvg = true;
+
+  // ===== GLOBAL CONTROLS (TABS + RU TOGGLE) =====
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  const ruBtn = document.getElementById("toggle-ru-btn");
+  ruBtn.addEventListener("click", () => {
+    const hidden = document.body.classList.toggle("hide-ru");
+    ruBtn.textContent = hidden ? "🇷🇺 RU: OFF" : "🇷🇺 RU: ON";
+    ruBtn.classList.toggle("active", !hidden);
+  });
+
+  // ===== TAB 1: THEORY RENDERING =====
+  const weekFiltersEl = document.getElementById("week-filters");
+  const theorySearchEl = document.getElementById("theory-search");
+  const theoryContainer = document.getElementById("theory-container");
+
+  function buildWeekFilters() {
+    const allChip = document.createElement("button");
+    allChip.type = "button";
+    allChip.className = "chip active";
+    allChip.dataset.w = "all";
+    allChip.textContent = "All Weeks";
+    weekFiltersEl.appendChild(allChip);
+
+    window.DI_WEEKS.forEach(w => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.w = w.id;
+      b.textContent = `${w.week}: ${w.badge}`;
+      weekFiltersEl.appendChild(b);
+    });
+
+    weekFiltersEl.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeWeek = btn.dataset.w;
+      weekFiltersEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderTheory();
+    });
+    theorySearchEl.addEventListener("input", renderTheory);
+  }
+
+  function renderTheory() {
+    const q = theorySearchEl.value.trim().toLowerCase();
+    theoryContainer.innerHTML = "";
+    let shown = 0;
+
+    window.DI_WEEKS.forEach(w => {
+      if (activeWeek !== "all" && w.id !== activeWeek) return;
+      const cards = w.cards.filter(c => {
+        if (!q) return true;
+        const itemText = c.items.map(it => it.en + " " + it.ru).join(" ");
+        const blob = [w.week, w.title_en, w.title_ru, c.title_en, c.title_ru, itemText, c.trap_en || "", c.trap_ru || ""].join(" ").toLowerCase();
+        return blob.includes(q);
+      });
+      if (!cards.length) return;
+      shown += cards.length;
+
+      const sec = document.createElement("div");
+      sec.className = "week-section";
+      sec.innerHTML = `
+        <div class="week-header">
+          <span class="week-badge">${w.week}</span>
+          <span class="week-title-en">${w.title_en}</span>
+          <span class="week-title-ru ru-inline">— ${w.title_ru}</span>
+        </div>
+        ${cards.map(c => `
+          <article class="card">
+            <h3>${c.title_en}</h3>
+            <div class="card-sub-ru ru-inline">${c.title_ru}</div>
+            <ul class="en-list">
+              ${c.items.map(it => `
+                <li>
+                  <div>${it.en}</div>
+                  <div class="item-ru"><span class="ru-label">RU</span>${it.ru}</div>
+                </li>
+              `).join("")}
+            </ul>
+            ${c.trap_en ? `
+              <div class="trap-box">
+                <div><b>⚠️ Exam Trap:</b> ${c.trap_en}</div>
+                <div class="trap-ru ru-inline"><b>Ловушка:</b> ${c.trap_ru}</div>
+              </div>` : ""}
+          </article>
+        `).join("")}
+      `;
+      theoryContainer.appendChild(sec);
+    });
+
+    if (!shown) {
+      theoryContainer.innerHTML = `<div class="card">No matches for "<b>${escapeHtml(q)}</b>". Try another keyword.</div>`;
+    }
+  }
+
+  // ===== TAB 2: AUTHORS & FLASHCARDS =====
+  const authorSearchEl = document.getElementById("author-search");
+  const authorsGridEl = document.getElementById("authors-grid");
+  const authorsFlashEl = document.getElementById("authors-flash");
+  const btnAuthorGrid = document.getElementById("author-view-grid");
+  const btnAuthorFlash = document.getElementById("author-view-flash");
+
+  btnAuthorGrid.addEventListener("click", () => {
+    authorMode = "grid";
+    btnAuthorGrid.classList.add("active");
+    btnAuthorFlash.classList.remove("active");
+    authorsGridEl.style.display = "grid";
+    authorsFlashEl.style.display = "none";
+  });
+  btnAuthorFlash.addEventListener("click", () => {
+    authorMode = "flash";
+    btnAuthorFlash.classList.add("active");
+    btnAuthorGrid.classList.remove("active");
+    authorsGridEl.style.display = "none";
+    authorsFlashEl.style.display = "block";
+    renderFlashcard();
+  });
+  authorSearchEl.addEventListener("input", renderAuthors);
+
+  function renderAuthors() {
+    const q = authorSearchEl.value.trim().toLowerCase();
+    const list = window.DI_AUTHORS.filter(a => {
+      if (!q) return true;
+      return [a.author, a.title, a.week, a.idea_en, a.idea_ru, a.terms.join(" "), a.trap_en || "", a.trap_ru].join(" ").toLowerCase().includes(q);
+    });
+    authorsGridEl.innerHTML = list.map(a => `
+      <div class="author-card">
+        <div>
+          <div class="author-head">
+            <div class="author-name">${a.author}</div>
+            <span class="author-week">${a.week}</span>
+          </div>
+          <div class="author-paper">${a.title}</div>
+          <p class="author-idea">${a.idea_en}</p>
+          <div class="term-tags">${a.terms.map(t => `<span class="term-tag">${t}</span>`).join("")}</div>
+          <div class="ru-block" style="margin-top:0.5rem;font-size:0.83rem;"><span class="ru-label">RU</span>${a.idea_ru}</div>
+        </div>
+        <div class="trap-box" style="margin-top:0.55rem;font-size:0.81rem;">
+          <div><b>⚠️ Exam Trap:</b> ${a.trap_en}</div>
+          <div class="trap-ru ru-inline"><b>Ловушка:</b> ${a.trap_ru}</div>
+        </div>
+      </div>
+    `).join("") || `<div class="card">No matching author.</div>`;
+  }
+
+  function renderFlashcard() {
+    const a = window.DI_AUTHORS[flashOrder[flashIdx]];
+    authorsFlashEl.innerHTML = `
+      <div class="flash-card ${flashFlipped ? "back-shown" : ""}" id="flash-box">
+        ${!flashFlipped ? `
+          <div style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:0.35rem;">${a.week} · Card ${flashIdx + 1} / ${flashOrder.length}</div>
+          <div class="flash-front-title">${a.author}</div>
+          <div style="font-size:0.95rem;color:var(--muted);">${a.title}</div>
+          <div class="flash-hint">👆 Click card to reveal core exam idea &amp; traps</div>
+        ` : `
+          <div style="font-size:0.8rem;font-weight:800;color:var(--primary);margin-bottom:0.25rem;">${a.author} (${a.week})</div>
+          <div style="font-size:0.98rem;font-weight:600;margin-bottom:0.5rem;">${a.idea_en}</div>
+          <div class="term-tags">${a.terms.map(t => `<span class="term-tag">${t}</span>`).join("")}</div>
+          <div class="ru-block" style="font-size:0.86rem;"><span class="ru-label">RU</span>${a.idea_ru}</div>
+          <div class="trap-box" style="font-size:0.83rem;">
+            <div><b>⚠️ Exam Trap:</b> ${a.trap_en}</div>
+            <div class="trap-ru ru-inline"><b>Ловушка:</b> ${a.trap_ru}</div>
+          </div>
+        `}
+      </div>
+      <div class="flash-nav">
+        <button type="button" class="btn" id="fl-prev">← Prev</button>
+        <button type="button" class="btn primary" id="fl-flip">${flashFlipped ? "Hide Answer" : "Flip Card"}</button>
+        <button type="button" class="btn" id="fl-next">Next →</button>
+        <button type="button" class="btn" id="fl-shuf">🔀 Shuffle</button>
+      </div>
+    `;
+    document.getElementById("flash-box").addEventListener("click", () => { flashFlipped = !flashFlipped; renderFlashcard(); });
+    document.getElementById("fl-flip").addEventListener("click", () => { flashFlipped = !flashFlipped; renderFlashcard(); });
+    document.getElementById("fl-prev").addEventListener("click", () => { flashIdx = (flashIdx - 1 + flashOrder.length) % flashOrder.length; flashFlipped = false; renderFlashcard(); });
+    document.getElementById("fl-next").addEventListener("click", () => { flashIdx = (flashIdx + 1) % flashOrder.length; flashFlipped = false; renderFlashcard(); });
+    document.getElementById("fl-shuf").addEventListener("click", () => {
+      flashOrder = shuffle([...flashOrder]);
+      flashIdx = 0;
+      flashFlipped = false;
+      renderFlashcard();
+    });
+  }
+
+  // ===== TAB 3: 15 MCQ EXAM SIMULATOR =====
+  const mcqContainer = document.getElementById("mcq-container");
+  const mcqTopicBar = document.getElementById("mcq-topic-bar");
+  const scoreBanner = document.getElementById("score-banner");
+  const scoreBig = document.getElementById("score-big");
+  const scoreSub = document.getElementById("score-sub");
+  const retryWrongBtn = document.getElementById("retry-wrong-btn");
+
+  const btnSim15 = document.getElementById("mode-sim15");
+  const btnPast = document.getElementById("mode-past");
+  const btnAll = document.getElementById("mode-all");
+
+  function setMcqMode(mode) {
+    mcqMode = mode;
+    [btnSim15, btnPast, btnAll].forEach(b => b.classList.remove("primary"));
+    if (mode === "sim15") {
+      btnSim15.classList.add("primary");
+      mcqTopicBar.style.display = "none";
+      currentMcqList = shuffle([...window.DI_MCQ]).slice(0, 15);
+    } else if (mode === "past") {
+      btnPast.classList.add("primary");
+      mcqTopicBar.style.display = "none";
+      currentMcqList = window.DI_MCQ.filter(q => q.past);
+    } else {
+      btnAll.classList.add("primary");
+      mcqTopicBar.style.display = "flex";
+      currentMcqList = mcqTopic === "all" ? [...window.DI_MCQ] : window.DI_MCQ.filter(q => q.topic === mcqTopic);
+    }
+    renderMcqList();
+  }
+
+  function buildMcqTopics() {
+    const topics = ["all", ...new Set(window.DI_MCQ.map(q => q.topic))];
+    mcqTopicBar.innerHTML = topics.map(t => `<button type="button" class="chip ${t === "all" ? "active" : ""}" data-t="${t}">${t === "all" ? `All (${window.DI_MCQ.length})` : t}</button>`).join("");
+    mcqTopicBar.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      mcqTopic = btn.dataset.t;
+      mcqTopicBar.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      setMcqMode("all");
+    });
+  }
+
+  function renderMcqList() {
+    mcqChecked = false;
+    scoreBanner.classList.remove("visible");
+    mcqContainer.innerHTML = currentMcqList.map((q, idx) => `
+      <div class="q-card" data-qid="${q.id}">
+        <div class="q-meta">
+          <span>Question ${idx + 1} of ${currentMcqList.length} · ${q.week} · ${q.topic}</span>
+          ${q.past ? `<span class="past-badge">🔥 Past Exam</span>` : ""}
+        </div>
+        <div class="q-en">${q.en}</div>
+        <div class="q-ru ru-block" style="margin-top:0.2rem;">${q.ru}</div>
+        <div class="opts">
+          ${q.options.map(o => `
+            <label class="opt-lbl" data-oid="${o.id}">
+              <input type="radio" name="mcq_${q.id}" value="${o.id}" />
+              <div>
+                <span class="opt-en"><b>${o.id.toUpperCase()})</b> ${o.en}</span>
+                <span class="opt-ru">${o.ru}</span>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+        <div class="q-actions">
+          <button type="button" class="btn single-check-btn" data-qid="${q.id}" style="font-size:0.78rem;padding:0.28rem 0.65rem;">Check This Q</button>
+        </div>
+        <div class="q-feedback" data-fb="${q.id}"></div>
+      </div>
+    `).join("");
+
+    mcqContainer.querySelectorAll(".single-check-btn").forEach(btn => {
+      btn.addEventListener("click", () => gradeSingleQuestion(btn.dataset.qid));
+    });
+  }
+
+  function gradeSingleQuestion(qid) {
+    const q = currentMcqList.find(item => item.id === qid);
+    const card = mcqContainer.querySelector(`.q-card[data-qid="${qid}"]`);
+    if (!q || !card) return null;
+    const sel = card.querySelector(`input[name="mcq_${qid}"]:checked`);
+    const fb = card.querySelector(`.q-feedback[data-fb="${qid}"]`);
+    card.classList.remove("correct", "wrong");
+    card.querySelectorAll(".opt-lbl").forEach(l => l.classList.remove("opt-ok", "opt-bad"));
+
+    const rightLbl = card.querySelector(`.opt-lbl[data-oid="${q.correct}"]`);
+    if (rightLbl) rightLbl.classList.add("opt-ok");
+
+    const ok = sel && sel.value === q.correct;
+    if (ok) {
+      card.classList.add("correct");
+      fb.className = "q-feedback show ok";
+      fb.innerHTML = `<b>✓ Correct (${q.correct.toUpperCase()})!</b> ${q.why_en}<div class="ru-inline" style="margin-top:0.28rem;"><b>RU:</b> ${q.why_ru}</div>`;
+    } else {
+      card.classList.add("wrong");
+      if (sel) {
+        const wrongLbl = card.querySelector(`.opt-lbl[data-oid="${sel.value}"]`);
+        if (wrongLbl) wrongLbl.classList.add("opt-bad");
+      }
+      const chosenTxt = sel ? `Your answer: <b>${sel.value.toUpperCase()}</b>` : `Not answered`;
+      fb.className = "q-feedback show bad";
+      fb.innerHTML = `<b>✗ Wrong (${chosenTxt} · Correct: ${q.correct.toUpperCase()}).</b> ${q.why_en}<div class="ru-inline" style="margin-top:0.28rem;"><b>RU:</b> ${q.why_ru}</div>`;
+    }
+    return ok;
+  }
+
+  document.getElementById("mcq-check-all").addEventListener("click", () => {
+    let okCount = 0;
+    const wrongList = [];
+    currentMcqList.forEach(q => {
+      if (gradeSingleQuestion(q.id)) okCount++;
+      else wrongList.push(q);
+    });
+    mcqChecked = true;
+    const pct = Math.round((okCount / currentMcqList.length) * 100);
+    scoreBig.textContent = `Score: ${okCount} / ${currentMcqList.length} (${pct}%)`;
+    scoreSub.textContent = pct >= 80
+      ? "🔥 Exam-ready score! Review any misses below."
+      : "⚠️ Read the explanations on the red cards and drill them again!";
+    scoreBanner.classList.add("visible");
+    if (wrongList.length > 0) {
+      retryWrongBtn.style.display = "inline-block";
+      retryWrongBtn.onclick = () => { currentMcqList = wrongList; renderMcqList(); };
+    } else {
+      retryWrongBtn.style.display = "none";
+    }
+    scoreBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("mcq-reset").addEventListener("click", () => setMcqMode(mcqMode));
+  btnSim15.addEventListener("click", () => setMcqMode("sim15"));
+  btnPast.addEventListener("click", () => setMcqMode("past"));
+  btnAll.addEventListener("click", () => setMcqMode("all"));
+
+  // ===== TAB 4: OPEN QUESTIONS =====
+  const openContainer = document.getElementById("open-container");
+  const btnOpenRandom2 = document.getElementById("open-random2");
+  const btnOpenAll = document.getElementById("open-show-all");
+  const btnOpenToggleAns = document.getElementById("open-toggle-ans");
+
+  function renderOpenQuestions() {
+    const list = window.DI_OPEN.filter(o => openIds.includes(o.id));
+    openContainer.innerHTML = list.map((o, i) => `
+      <div class="open-card">
+        <div class="open-top">
+          <span class="open-tag">${o.tag} · ${o.week}</span>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Open Q #${i + 1}</span>
+        </div>
+        <div class="q-en" style="margin-bottom:0.3rem;">${o.q_en}</div>
+        <div class="ru-block" style="margin-top:0.2rem;margin-bottom:0.55rem;"><span class="ru-label">RU</span>${o.q_ru}</div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--teal);">Must-include exam keywords (click to check off):</div>
+        <div class="kw-row">
+          ${o.keywords.map(k => `<span class="kw-chip" onclick="this.classList.toggle('checked')">✓ ${k}</span>`).join("")}
+        </div>
+        <textarea class="open-practice" placeholder="Practice writing your own concise English answer here before revealing the model answer..."></textarea>
+        <div>
+          <button type="button" class="btn toggle-single-open" style="font-size:0.8rem;padding:0.3rem 0.65rem;">${openAnswersVisible ? "Hide Model Answer" : "Show Model Answer"}</button>
+        </div>
+        <div class="model-answer ${openAnswersVisible ? "" : "hidden"}">
+          <div>${o.ans_en}</div>
+          <div class="ru-block" style="margin-top:0.75rem;white-space:pre-line;"><span class="ru-label">RU Разбор</span>\n${o.ans_ru}</div>
+        </div>
+      </div>
+    `).join("");
+
+    openContainer.querySelectorAll(".toggle-single-open").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest(".open-card").querySelector(".model-answer");
+        const isHidden = box.classList.toggle("hidden");
+        btn.textContent = isHidden ? "Show Model Answer" : "Hide Model Answer";
+      });
+    });
+  }
+
+  btnOpenRandom2.addEventListener("click", () => {
+    openIds = shuffle(window.DI_OPEN.map(o => o.id)).slice(0, 2);
+    openAnswersVisible = false;
+    btnOpenAll.classList.remove("active");
+    renderOpenQuestions();
+  });
+  btnOpenAll.addEventListener("click", () => {
+    openIds = window.DI_OPEN.map(o => o.id);
+    openAnswersVisible = true;
+    btnOpenAll.classList.add("active");
+    renderOpenQuestions();
+  });
+  btnOpenToggleAns.addEventListener("click", () => {
+    openAnswersVisible = !openAnswersVisible;
+    renderOpenQuestions();
+  });
+
+  // ===== TAB 5: EPC STUDIO =====
+  function renderEpcSection() {
+    document.getElementById("epc-rules-list").innerHTML = window.DI_EPC.rules.map(r => `
+      <div style="padding:0.55rem 0;border-bottom:1px dashed var(--border);">
+        <div style="font-size:0.93rem;"><b>${r.num}.</b> ${r.en}</div>
+        <div class="ru-block" style="margin-top:0.35rem;font-size:0.84rem;"><span class="ru-label">RU</span>${r.ru}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("epc-signals-body").innerHTML = window.DI_EPC.signalWords.map(s => `
+      <tr>
+        <td><b>${s.phrase}</b></td>
+        <td style="color:var(--primary-dark);font-weight:700;">${s.connector}</td>
+        <td class="ru-inline">${s.ru}</td>
+      </tr>
+    `).join("");
+
+    const tabsEl = document.getElementById("epc-ex-tabs");
+    tabsEl.innerHTML = window.DI_EPC.exercises.map(ex => `
+      <button type="button" class="chip ${ex.id === activeEpcId ? "active" : ""}" data-eid="${ex.id}">${ex.label}</button>
+    `).join("");
+
+    tabsEl.addEventListener("click", e => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      activeEpcId = b.dataset.eid;
+      tabsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+      renderEpcExercise();
+    });
+    renderEpcExercise();
+    initEpcPractice();
+  }
+
+  function buildEpcSvg(graph, uid) {
+    const byId = Object.fromEntries(graph.nodes.map(n => [n.id, n]));
+    const W = 122, H = 44, HW = W / 2, HH = H / 2, R = 14;
+
+    function port(a, b) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const isC = a.type.length > 1;
+      if (isC) {
+        const len = Math.hypot(dx, dy) || 1;
+        return [a.x + (dx / len) * R, a.y + (dy / len) * R];
+      }
+      if (Math.abs(dy) >= Math.abs(dx) * 0.72) {
+        return dy >= 0 ? [a.x, a.y + HH] : [a.x, a.y - HH];
+      }
+      return dx >= 0 ? [a.x + HW, a.y] : [a.x - HW, a.y];
+    }
+
+    const edgeSvg = graph.edges.map(edge => {
+      const isObj = !Array.isArray(edge);
+      const fromId = isObj ? edge.from : edge[0];
+      const toId = isObj ? edge.to : edge[1];
+      const dashed = isObj && edge.dashed;
+      const a = byId[fromId], b = byId[toId];
+      const stroke = dashed ? "#4f46e5" : "#334155";
+      const dashAttr = dashed ? ' stroke-dasharray="5,4"' : "";
+      const marker = dashed ? `url(#arr-dash-${uid})` : `url(#arr-${uid})`;
+
+      if (isObj && edge.routed === "right") {
+        const rx = edge.routeX;
+        const p1x = a.x + R, p1y = a.y;
+        const p2x = b.x + HW, p2y = b.y;
+        return `<path d="M ${p1x} ${p1y} L ${rx} ${p1y} L ${rx} ${p2y} L ${p2x} ${p2y}" fill="none" stroke="${stroke}" stroke-width="1.8"${dashAttr} marker-end="${marker}"/>`;
+      }
+      const [x1, y1] = port(a, b);
+      const [x2, y2] = port(b, a);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="1.8"${dashAttr} marker-end="${marker}"/>`;
+    }).join("");
+
+    const nodeSvg = graph.nodes.map(n => {
+      if (n.type === "E") {
+        const pts = `${n.x - HW + 12},${n.y - HH} ${n.x + HW - 12},${n.y - HH} ${n.x + HW},${n.y} ${n.x + HW - 12},${n.y + HH} ${n.x - HW + 12},${n.y + HH} ${n.x - HW},${n.y}`;
+        const txt = (n.lines || []).map((ln, idx, arr) => {
+          const yOff = arr.length === 1 ? 3.5 : (idx === 0 ? -3.5 : 9.5);
+          return `<text x="${n.x}" y="${n.y + yOff}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#831843">${ln}</text>`;
+        }).join("");
+        return `<polygon points="${pts}" fill="#fce7f3" stroke="#be185d" stroke-width="1.9"/>${txt}`;
+      }
+      if (n.type === "F") {
+        const txt = (n.lines || []).map((ln, idx, arr) => {
+          const yOff = arr.length === 1 ? 3.5 : (idx === 0 ? -3.5 : 9.5);
+          return `<text x="${n.x}" y="${n.y + yOff}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#14532d">${ln}</text>`;
+        }).join("");
+        return `<rect x="${n.x - HW}" y="${n.y - HH}" width="${W}" height="${H}" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.9"/>${txt}`;
+      }
+      const sym = n.type === "XOR" ? "×" : (n.type === "OR" ? "∨" : "∧");
+      return `<circle cx="${n.x}" cy="${n.y}" r="${R}" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${sym}</text>`;
+    }).join("");
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${graph.w} ${graph.h}" role="img" aria-label="EPC Diagram">
+      <defs>
+        <marker id="arr-${uid}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker>
+        <marker id="arr-dash-${uid}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/></marker>
+      </defs>
+      ${edgeSvg}
+      ${nodeSvg}
+    </svg>`;
+  }
+
+  function initEpcPractice() {
+    const pTabs = document.getElementById("epc-practice-tabs");
+    const hlBtn = document.getElementById("epc-hl-toggle");
+    const solBtn = document.getElementById("epc-sol-toggle");
+
+    pTabs.innerHTML = window.DI_EPC_PRACTICE.map(ex => `
+      <button type="button" class="chip ${ex.id === activePracticeId ? "active" : ""}" data-pid="${ex.id}">${ex.level}</button>
+    `).join("");
+
+    pTabs.addEventListener("click", e => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      activePracticeId = b.dataset.pid;
+      pTabs.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+      renderEpcPractice();
+    });
+    hlBtn.addEventListener("click", () => {
+      practiceHighlight = !practiceHighlight;
+      hlBtn.textContent = practiceHighlight ? "🔍 Signal Words: ON" : "🔍 Signal Words: OFF";
+      hlBtn.classList.toggle("active", practiceHighlight);
+      renderEpcPractice();
+    });
+    solBtn.addEventListener("click", () => {
+      practiceShowSvg = !practiceShowSvg;
+      solBtn.textContent = practiceShowSvg ? "👁 Hide SVG Solution" : "👁 Show SVG Solution";
+      renderEpcPractice();
+    });
+    renderEpcPractice();
+  }
+
+  function renderEpcPractice() {
+    const ex = window.DI_EPC_PRACTICE.find(x => x.id === activePracticeId) || window.DI_EPC_PRACTICE[0];
+    const svgHtml = buildEpcSvg(window.DI_EPC_GRAPHS[ex.id], ex.id);
+    const box = document.getElementById("epc-practice-content");
+    box.innerHTML = `
+      <div>
+        <div style="margin-bottom:0.4rem;">
+          <span class="epc-lvl-badge" style="background:${ex.badgeColor};">${ex.level}</span>
+          <strong style="font-size:0.98rem;color:#0f172a;">${ex.title_en}</strong>
+        </div>
+        <div class="card-sub-ru ru-inline" style="margin-bottom:0.55rem;">${ex.title_ru}</div>
+
+        <div style="font-size:0.9rem;background:#f8fafc;border:1px solid var(--border);padding:0.75rem;border-radius:8px;margin-bottom:0.65rem;">
+          <b>Exam Prompt (EN):</b><br>${practiceHighlight ? ex.prompt_hl_en : ex.prompt_raw_en}
+        </div>
+        <div class="ru-block" style="font-size:0.84rem;margin-top:0;margin-bottom:0.7rem;">
+          <span class="ru-label">RU Условие</span>${ex.prompt_ru}
+        </div>
+
+        <div style="font-size:0.86rem;font-weight:700;color:var(--primary-dark);margin-bottom:0.35rem;">Step-by-Step Paper Blueprint:</div>
+        <ul class="en-list" style="font-size:0.86rem;">
+          ${ex.steps.map(s => `
+            <li>
+              <div>${s.en}</div>
+              <div class="item-ru"><span class="ru-label">RU</span>${s.ru}</div>
+            </li>
+          `).join("")}
+        </ul>
+        <div class="epc-check-pill">
+          <div>${ex.checklist_en}</div>
+          <div class="ru-inline" style="margin-top:0.28rem;font-weight:500;">${ex.checklist_ru}</div>
+        </div>
+      </div>
+
+      <div>
+        ${practiceShowSvg ? `
+          <div class="epc-svg-box" id="epc-practice-svg-box">
+            ${svgHtml}
+            <div class="epc-img-caption">🔍 Click SVG diagram to zoom full-screen (Verified 100% legal EPC syntax)</div>
+          </div>
+        ` : `
+          <div class="card" style="text-align:center;padding:2.5rem 1rem;border-style:dashed;">
+            <div style="font-size:1.1rem;font-weight:800;color:var(--primary-dark);margin-bottom:0.4rem;">✏️ Draw It on Paper First!</div>
+            <div style="font-size:0.88rem;color:var(--muted);margin-bottom:0.9rem;">Check: starts &amp; ends with ⬡ Event · alternates ⬡→▭→⬡ · Function before every × / ∨ split.</div>
+            <button type="button" class="btn primary" id="reveal-svg-inline">👁 Reveal Verified SVG Diagram</button>
+          </div>
+        `}
+      </div>
+    `;
+
+    const svgBox = document.getElementById("epc-practice-svg-box");
+    if (svgBox) {
+      svgBox.addEventListener("click", () => openSvgLightbox(buildEpcSvg(window.DI_EPC_GRAPHS[ex.id], ex.id + "-zoom")));
+    }
+    const revBtn = document.getElementById("reveal-svg-inline");
+    if (revBtn) {
+      revBtn.addEventListener("click", () => {
+        practiceShowSvg = true;
+        document.getElementById("epc-sol-toggle").textContent = "👁 Hide SVG Solution";
+        renderEpcPractice();
+      });
+    }
+  }
+
+  function renderEpcExercise() {
+    const ex = window.DI_EPC.exercises.find(e => e.id === activeEpcId) || window.DI_EPC.exercises[0];
+    const encodedImg = encodeURI(ex.img);
+    document.getElementById("epc-ex-content").innerHTML = `
+      <div>
+        <h4 style="margin:0 0 0.45rem;color:var(--primary-dark);">${ex.label}</h4>
+        <div style="font-size:0.9rem;background:#f8fafc;border:1px solid var(--border);padding:0.75rem;border-radius:8px;margin-bottom:0.55rem;">
+          <b>Exercise Text (EN):</b><br>${ex.text_en}
+        </div>
+        <div class="ru-block" style="font-size:0.85rem;margin-top:0;margin-bottom:0.7rem;">
+          <span class="ru-label">RU Условие</span>${ex.text_ru}
+        </div>
+        <div style="font-size:0.88rem;margin-bottom:0.55rem;">
+          <b>How to Model It (EN):</b><br>${ex.breakdown_en}
+        </div>
+        <div class="ru-block" style="font-size:0.85rem;">
+          <span class="ru-label">RU Разбор схемы</span><br>${ex.breakdown_ru}
+        </div>
+      </div>
+      <div class="epc-img-box" onclick="openLightbox('${encodedImg}')">
+        <img src="${encodedImg}" alt="${ex.label} Official EPC Solution" loading="lazy" />
+        <div class="epc-img-caption">🔍 Click diagram to zoom full-screen (${ex.img})</div>
+      </div>
+    `;
+  }
+
+  window.openLightbox = function (src) {
+    const img = document.getElementById("lightbox-img");
+    const svgWrap = document.getElementById("lightbox-svg");
+    svgWrap.style.display = "none";
+    svgWrap.innerHTML = "";
+    img.style.display = "inline-block";
+    img.src = src;
+    document.getElementById("lightbox").classList.add("open");
+  };
+  window.openSvgLightbox = function (svgHtml) {
+    const img = document.getElementById("lightbox-img");
+    const svgWrap = document.getElementById("lightbox-svg");
+    img.style.display = "none";
+    svgWrap.innerHTML = svgHtml;
+    svgWrap.style.display = "block";
+    document.getElementById("lightbox").classList.add("open");
+  };
+  window.closeLightbox = function () {
+    document.getElementById("lightbox").classList.remove("open");
+  };
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") window.closeLightbox();
+  });
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // ===== INIT =====
+  buildWeekFilters();
+  renderTheory();
+  renderAuthors();
+  buildMcqTopics();
+  setMcqMode("sim15");
+  renderOpenQuestions();
+  renderEpcSection();
+})();
+</script>
+</body>
+</html>
