@@ -10,6 +10,7 @@ const repoName = process.env.REPO_NAME || "Edu";
 const STATIC_DIRS = [
   "English",
   "Economics",
+  "DI",
   "HR",
   "HRM",
   "AccountingBanking",
